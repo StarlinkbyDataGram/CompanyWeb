@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Picture from "@/components/site/Picture";
-import { Facebook, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -50,16 +50,7 @@ export default function Footer() {
             </p>
             <div className="mt-4 flex items-center gap-3">
               <a
-                href="https://facebook.com/datagramnetwork"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="DataGram on Facebook"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary transition-colors hover:bg-primary/25"
-              >
-                <Facebook className="h-4 w-4" aria-hidden />
-              </a>
-              <a
-                href="https://instagram.com/datagramnetwork"
+                href="https://www.instagram.com/starlink_by_datagram/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DataGram on Instagram"

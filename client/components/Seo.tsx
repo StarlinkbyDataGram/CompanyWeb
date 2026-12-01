@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import {
   BRAND_NAME,
-  BUSINESS_ADDRESS_COUNTRY,
+  BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
   BUSINESS_PHONE_E164,
   DEFAULT_DESCRIPTION,
@@ -119,6 +119,7 @@ export default function Seo({
     upsertMeta(head, { name: "twitter:title", content: title });
     upsertMeta(head, { name: "twitter:description", content: desc });
     upsertMeta(head, { name: "twitter:image", content: ogImage });
+    upsertMeta(head, { name: "twitter:image:alt", content: title });
 
     const structuredData = buildStructuredData({
       title,
@@ -273,14 +274,13 @@ function buildStructuredData({
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: LEGAL_BUSINESS_NAME,
-    legalName: LEGAL_BUSINESS_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/starlinklogo.png`,
     email: BUSINESS_EMAIL,
     telephone: BUSINESS_PHONE_E164,
     address: {
       "@type": "PostalAddress",
-      addressCountry: BUSINESS_ADDRESS_COUNTRY,
+      ...BUSINESS_ADDRESS,
     },
     sameAs: [...SAME_AS],
     areaServed: { "@type": "Country", name: "Nigeria" },
@@ -321,20 +321,19 @@ function buildStructuredData({
       url: SITE_URL,
       telephone: BUSINESS_PHONE_E164,
       email: BUSINESS_EMAIL,
-      priceRange: "₦₦₦",
       image,
       description:
         description ||
         "Professional Starlink installation and internet services across Nigeria. Hardware sales, certified installers, enterprise WiFi, and ongoing support.",
       address: {
         "@type": "PostalAddress",
-        addressCountry: BUSINESS_ADDRESS_COUNTRY,
+        ...BUSINESS_ADDRESS,
       },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         opens: "08:00",
-        closes: "18:00",
+        closes: "23:59",
       },
       areaServed: { "@type": "Country", name: "Nigeria" },
       serviceType: "Starlink installation",
@@ -368,11 +367,6 @@ function buildStructuredData({
             },
           },
         ],
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        reviewCount: "127",
       },
       sameAs: [...SAME_AS],
     };

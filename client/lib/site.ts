@@ -2,8 +2,8 @@
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "https://www.datagram.ng").replace(/\/$/, "");
 
 export const BRAND_NAME = "DataGram";
-export const LEGAL_BUSINESS_NAME = "DataGram";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/starlink-global-network-og.jpg`;
+export const LEGAL_BUSINESS_NAME = "Starlink Sales & Installation Activation by DataGram";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero-enterprise-marine-hub.w1920.avif`;
 
 export const DEFAULT_DESCRIPTION =
   "DataGram is a professional Starlink installer in Nigeria. Starlink installation Nigeria-wide, hardware sales, enterprise WiFi, and 24/7 support. Get a free site survey today.";
@@ -16,7 +16,12 @@ export const WHATSAPP_URL = "https://wa.me/2349060976424";
 /** Country-only for schema — no published street address */
 export const BUSINESS_ADDRESS_COUNTRY = "NG" as const;
 
-export const SAME_AS = [
-  "https://www.facebook.com/datagramnetwork",
-  "https://www.instagram.com/datagramnetwork",
-] as const;
+export const SAME_AS = ["https://www.instagram.com/starlink_by_datagram/"] as const;
+
+export const BUSINESS_ADDRESS = {
+  streetAddress: "1 SARS Rd, opposite Beverly Plaza",
+  addressLocality: "Port Harcourt",
+  addressRegion: "Rivers",
+  postalCode: "500272",
+  addressCountry: "NG",
+} as const;

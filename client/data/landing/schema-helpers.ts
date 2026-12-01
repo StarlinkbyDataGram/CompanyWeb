@@ -2,7 +2,8 @@ import {
   BRAND_NAME,
   BUSINESS_EMAIL,
   BUSINESS_PHONE_E164,
-  LEGAL_BUSINESS_NAME,
+  BUSINESS_ADDRESS,
+  SAME_AS,
   SITE_URL,
 } from "@/lib/site";
 import type { FaqItem } from "./types";
@@ -24,13 +25,13 @@ export function buildLocalBusinessSchema(serviceArea: string, geo?: { latitude: 
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: BRAND_NAME,
-    legalName: LEGAL_BUSINESS_NAME,
     url: SITE_URL,
     telephone: BUSINESS_PHONE_E164,
     email: BUSINESS_EMAIL,
     serviceArea: { "@type": "AdministrativeArea", name: serviceArea },
     areaServed: { "@type": "Country", name: "Nigeria" },
-    priceRange: "₦₦₦",
+    address: { "@type": "PostalAddress", ...BUSINESS_ADDRESS },
+    sameAs: [...SAME_AS],
     description: `Professional Starlink installation and support in ${serviceArea}, Nigeria.`,
   };
   if (geo) {
