@@ -467,10 +467,10 @@ async function measureInteractions(origin) {
       () => open("/"),
       async () => {
         const clicked = await page.evaluate(() => {
-          const buttons = [...document.querySelectorAll('button[aria-label="Toggle services menu"]')];
-          const visible = buttons.find((button) => button.getBoundingClientRect().width > 0);
+          const buttons = [...document.querySelectorAll('nav[aria-label="Primary navigation"] button')];
+          const visible = buttons.find((button) => button.textContent?.includes("Solutions") && button.getBoundingClientRect().width > 0);
           if (!visible) return false;
-          visible.click();
+          visible.focus();
           return true;
         });
         if (!clicked) throw new Error("services toggle not visible");
@@ -483,7 +483,7 @@ async function measureInteractions(origin) {
       () => open("/"),
       async () => {
         const clicked = await page.evaluate(() => {
-          const button = [...document.querySelectorAll('button[aria-label="Open menu"]')].find(
+          const button = [...document.querySelectorAll('button[aria-label="Open navigation"]')].find(
             (node) => node.getBoundingClientRect().width > 0,
           );
           if (!button) return false;
