@@ -7,6 +7,8 @@ import { getStored } from "@/lib/storage";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Seo from "@/components/Seo";
 import Picture from "@/components/site/Picture";
+import ProductComparisonTable from "@/components/products/ProductComparisonTable";
+import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
 
 export default function Products() {
   const [products, setProducts] = useState(staticProducts);
@@ -90,6 +92,11 @@ export default function Products() {
               <ProductCard product={p} />
             </ScrollReveal>
           ))}
+        </div>
+
+        <div id="comparison" className="mt-12 scroll-mt-24 space-y-10 rounded-2xl bg-background/95 p-5 md:p-8">
+          <ProductComparisonTable products={products.filter((product) => product.commercial.category === "starlink-kit")} title="Compare Starlink kits" />
+          <EnquiryPanel context={{ type: "product", subject: "product selection and equipment quotation", contextId: "product-catalogue", sourcePath: "/products" }} />
         </div>
 
         <ScrollReveal direction="up" delay={0.3}>

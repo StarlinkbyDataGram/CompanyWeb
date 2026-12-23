@@ -34,10 +34,10 @@ export default function LocationsIndex() {
       <section className="border-b bg-muted/40 py-14 md:py-20">
         <div className="container">
           <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-            Starlink installation across Nigerian cities we serve every week
+            Confirmed Starlink installation service locations
           </h1>
           <p className="mt-4 text-lg text-foreground/75">
-            Local intent searches like “Starlink installation Abuja” or “Starlink installer near me” need pages that name real neighborhoods, safety practices, and how surveys work. Pick your city to read how DataGram handles installs there, then jump to services or contact for a quote.
+            These pages describe existing DataGram service areas and how surveys work. Delivery, field attendance, remote assistance and site-survey arrangements are confirmed separately for each address before payment.
           </p>
         </div>
       </section>

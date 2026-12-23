@@ -13,7 +13,8 @@ import {
   buildHowToSchema,
   buildLocalBusinessSchema,
 } from "@/data/landing/schema-helpers";
-import { DEFAULT_OG_IMAGE, WHATSAPP_URL } from "@/lib/site";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_E164, DEFAULT_OG_IMAGE, whatsappUrl } from "@/lib/site";
+import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
 import {
   landingBtnPrimary,
   landingBtnWhatsApp,
@@ -32,6 +33,11 @@ import {
 } from "./landing-classes";
 
 const ICON_FALLBACK = Signal;
+
+function safeStat(stat: { label: string; value: string; note?: string }) {
+  if (/download|upload|latency|speed/i.test(stat.label)) return { ...stat, value: "Site-dependent", note: "No performance is guaranteed. Confirm against current plan terms and measured site conditions." };
+  return stat;
+}
 
 type Props = { config: IndustryLandingConfig };
 
@@ -135,11 +141,11 @@ export default function IndustryLandingPage({ config }: Props) {
             <div className={landingHeroCtas}>
               <Button asChild size="lg" className={landingBtnPrimary}>
                 <Link to={config.heroPrimaryCta?.href ?? "/contact"}>
-                  {config.heroPrimaryCta?.label ?? "Get a Free Site Survey"}
+                  {config.heroPrimaryCta?.label ?? "Request a Site Assessment"}
                 </Link>
               </Button>
               <Button asChild size="lg" className={landingBtnWhatsApp}>
-                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                <a href={whatsappUrl(`Hello DataGram, I would like to discuss ${config.h1}. Source: ${config.path}`)} target="_blank" rel="noreferrer">
                   WhatsApp our engineers
                 </a>
               </Button>
@@ -159,7 +165,7 @@ export default function IndustryLandingPage({ config }: Props) {
             </div>
           </div>
           <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-            {config.stats.map((stat) => (
+            {config.stats.map(safeStat).map((stat) => (
               <Card key={stat.label} className="border-primary/20">
                 <CardHeader className="pb-2">
                   <CardDescription>{stat.label}</CardDescription>
@@ -275,30 +281,25 @@ export default function IndustryLandingPage({ config }: Props) {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Gauge className="h-5 w-5 shrink-0 text-primary" />
-                  {config.speedStat.label}
+                  Performance planning
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid grid-cols-1 gap-4 text-center text-sm sm:grid-cols-3">
                 <div className="rounded-lg border bg-muted/30 p-3 sm:border-0 sm:bg-transparent sm:p-0">
-                  <p className="text-xl font-bold text-primary sm:text-2xl">{config.speedStat.down}</p>
+                  <p className="text-lg font-bold text-primary">Site-dependent</p>
                   <p className="text-foreground/60">Download</p>
                 </div>
                 <div className="rounded-lg border bg-muted/30 p-3 sm:border-0 sm:bg-transparent sm:p-0">
-                  <p className="text-xl font-bold text-primary sm:text-2xl">{config.speedStat.up}</p>
+                  <p className="text-lg font-bold text-primary">Site-dependent</p>
                   <p className="text-foreground/60">Upload</p>
                 </div>
                 <div className="rounded-lg border bg-muted/30 p-3 sm:border-0 sm:bg-transparent sm:p-0">
-                  <p className="text-xl font-bold text-primary sm:text-2xl">{config.speedStat.latency}</p>
+                  <p className="text-lg font-bold text-primary">Site-dependent</p>
                   <p className="text-foreground/60">Latency</p>
                 </div>
               </CardContent>
             </Card>
-            <blockquote className="rounded-2xl border bg-card p-5 text-base italic leading-relaxed text-foreground/80 sm:p-6">
-              “{config.testimonial.quote}”
-              <footer className="mt-4 text-sm font-semibold not-italic text-foreground">
-                {config.testimonial.attribution}
-              </footer>
-            </blockquote>
+            <div className="rounded-2xl border bg-card p-5 text-base leading-relaxed text-foreground/80 sm:p-6"><h3 className="font-semibold text-foreground">Commercial boundaries</h3><p className="mt-3">Hardware availability, service performance and plan eligibility require current verification. DataGram quotes equipment and professional services separately; customers pay Starlink subscriptions directly to Starlink.</p></div>
           </div>
         </div>
       </section>
@@ -487,7 +488,7 @@ export default function IndustryLandingPage({ config }: Props) {
               <Card key={tier.name} className="flex flex-col">
                 <CardHeader>
                   <CardTitle>{tier.name}</CardTitle>
-                  <CardDescription className="text-lg font-semibold text-primary">{tier.priceLabel}</CardDescription>
+                  <CardDescription className="text-lg font-semibold text-primary">Quotation after assessment</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col">
                   <ul className="flex-1 space-y-2 text-sm text-foreground/75">
@@ -532,6 +533,8 @@ export default function IndustryLandingPage({ config }: Props) {
         </div>
       </section>
 
+      <section className={landingSection}><div className={landingContainer}><EnquiryPanel context={{ type: "installation", subject: config.h1, contextId: config.path.slice(1), sourcePath: config.path }} /></div></section>
+
       <section className={landingCtaSection}>
         <div className={`${landingContainer} flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between`}>
           <div className="min-w-0">
@@ -540,7 +543,7 @@ export default function IndustryLandingPage({ config }: Props) {
             </h2>
             <p className="mt-2 text-sm text-white/90 sm:text-base">
               {config.ctaBanner?.body ??
-                "Book a free site survey or message our install desk on WhatsApp."}
+                "Request a site assessment or message our install desk on WhatsApp."}
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
@@ -550,10 +553,10 @@ export default function IndustryLandingPage({ config }: Props) {
               </Link>
             </Button>
             <Button asChild size="lg" className={landingCtaBtnOutline}>
-              <a href="tel:+2349060976424">Call +234 906 097 6424</a>
+              <a href={`tel:${BUSINESS_PHONE_E164}`}>Call {BUSINESS_PHONE_DISPLAY}</a>
             </Button>
             <Button asChild size="lg" className={landingCtaBtnOutline}>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <a href={whatsappUrl(`Hello DataGram, I would like to discuss ${config.h1}. Source: ${config.path}`)} target="_blank" rel="noreferrer">
                 WhatsApp
               </a>
             </Button>

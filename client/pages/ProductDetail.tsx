@@ -1,8 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { products as staticProducts } from "@/data/products";
 import { Button } from "@/components/ui/button";
-import ProductCard from "@/components/site/ProductCard";
-import useInView from "@/hooks/use-inview";
 import { useEffect, useMemo, useState } from "react";
 import { getStored } from "@/lib/storage";
 import Seo from "@/components/Seo";
@@ -10,6 +8,10 @@ import { BRAND_NAME, SITE_URL } from "@/lib/site";
 import { cropFromSrc } from "@/lib/image-crop";
 import Picture from "@/components/site/Picture";
 import { COMMERCIAL_RULES } from "@/data/commercial";
+import { getProductDiscovery } from "@/data/product-discovery";
+import ProductComparisonTable from "@/components/products/ProductComparisonTable";
+import ProductRecommendations from "@/components/products/ProductRecommendations";
+import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -36,8 +38,10 @@ export default function ProductDetail() {
   }, []);
 
   const product = products.find((p) => p.slug === slug);
-  const otherProducts = products.filter((p) => p.slug !== slug);
   const canonicalPath = product ? `/products/${product.slug}` : undefined;
+  const discovery = product ? getProductDiscovery(product) : null;
+  const compatibleProducts = discovery ? products.filter((p) => discovery.compatibleProductIds.includes(p.id)) : [];
+  const alternativeProducts = discovery ? products.filter((p) => discovery.alternativeProductIds.includes(p.id)) : [];
 
   const productSchema = useMemo(() => {
     if (!product) return null;
@@ -104,7 +108,7 @@ export default function ProductDetail() {
             <p className="mb-4 text-sm text-foreground/65">{COMMERCIAL_RULES.equipmentPriceNote} {COMMERCIAL_RULES.vatDisplayNote}</p>
             <p className="mb-6 text-foreground/70">{product.description}</p>
 
-            <h3 className="mb-2 text-xl font-semibold">Key Specifications</h3>
+            <h2 className="mb-2 text-xl font-semibold">Key specifications</h2>
             <dl className="mb-6 grid grid-cols-1 gap-2 md:grid-cols-2">
               {Object.entries(product.specs).map(([k, v]) => (
                 <div key={k} className="rounded-md border bg-card p-3">
@@ -114,12 +118,17 @@ export default function ProductDetail() {
               ))}
             </dl>
 
-            <h3 className="mb-2 text-xl font-semibold">What's in the box</h3>
+            <h2 className="mb-2 text-xl font-semibold">What's in the box</h2>
             <ul className="mb-6 list-disc pl-5 text-foreground/80">
               {product.whatsInBox.map((i) => (
                 <li key={i}>{i}</li>
               ))}
             </ul>
+
+            {discovery && <div className="mb-6 grid gap-5 sm:grid-cols-2">
+              <section><h2 className="text-xl font-semibold">Suitable for</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-foreground/80">{discovery.suitability.map((item) => <li key={item}>{item}</li>)}</ul></section>
+              <section><h2 className="text-xl font-semibold">Limitations to plan for</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-foreground/80">{discovery.limitations.map((item) => <li key={item}>{item}</li>)}</ul></section>
+            </div>}
 
             <div className="rounded-md border bg-card p-4">
               <h4 className="mb-2 font-semibold">Installation & Support</h4>
@@ -136,6 +145,8 @@ export default function ProductDetail() {
                 </Button>
               </div>
             </div>
+            {discovery && discovery.relatedServiceSlugs.length > 0 && <section className="mt-6 rounded-md border bg-muted/30 p-4"><h2 className="font-semibold">Related professional services</h2><div className="mt-3 flex flex-wrap gap-3">{discovery.relatedServiceSlugs.map((serviceSlug) => <Link key={serviceSlug} className="capitalize text-sm text-primary underline" to={`/services/${serviceSlug}`}>{serviceSlug.replace(/-/g, " ")}</Link>)}</div></section>}
+            {discovery && discovery.faqs.length > 0 && <section className="mt-8"><h2 className="text-2xl font-bold">Customer questions</h2><dl className="mt-3 space-y-4">{discovery.faqs.map((faq) => <div key={faq.question}><dt className="font-semibold">{faq.question}</dt><dd className="mt-1 text-foreground/75">{faq.answer}</dd></div>)}</dl></section>}
           </div>
 
           <aside className="rounded-md border bg-card p-4">
@@ -177,29 +188,13 @@ export default function ProductDetail() {
         </div>
       </section>
 
-      {/* Other Products Section */}
-      {otherProducts.length > 0 && (
-        <section className="py-16 bg-background/80">
-          <div className="container">
-            <div className="mx-auto mb-8 max-w-3xl text-center">
-              <h2 className="text-3xl font-bold text-foreground mb-4">Other Products</h2>
-              <p className="text-foreground/80">Explore our other Starlink hardware and accessories.</p>
-            </div>
-
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {otherProducts.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-
-            <div className="mt-8 text-center">
-              <Button asChild>
-                <Link to="/products" className="text-foreground">View All Products</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-      )}
+      <section className="bg-background/80 py-12"><div className="container space-y-12">
+        <ProductRecommendations products={compatibleProducts} title="Complete your set-up" />
+        <ProductRecommendations products={alternativeProducts} title="Relevant alternatives" />
+        <ProductComparisonTable products={[product, ...alternativeProducts].slice(0, 3)} title={`Compare alternatives to ${product.name}`} />
+        <EnquiryPanel context={{ type: "product", subject: product.name, contextId: product.id, sourcePath: canonicalPath! }} />
+        <div className="text-center"><Button asChild variant="outline"><Link to="/products">View all products</Link></Button></div>
+      </div></section>
     </div>
   );
 }

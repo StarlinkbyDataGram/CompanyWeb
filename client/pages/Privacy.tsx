@@ -7,7 +7,7 @@ import { BUSINESS_EMAIL, BUSINESS_PHONE_DISPLAY, BRAND_NAME } from "@/lib/site";
 const sections: { title: string; body: string }[] = [
   {
     title: "Who We Are",
-    body: `${BRAND_NAME} ("DataGram", "we", "us") provides Starlink hardware sales, professional installation, subscription management, and related networking services in Nigeria. This Privacy Policy explains what personal information we collect, how we use it, and the choices available to you.`,
+    body: `${BRAND_NAME} ("DataGram", "we", "us") provides Starlink hardware sales, professional installation, separate account or plan assistance, and related networking services in Nigeria. Customers pay Starlink subscriptions directly to Starlink. This Privacy Policy explains what personal information we collect, how we use it, and the choices available to you.`,
   },
   {
     title: "Information We Collect",
@@ -23,11 +23,11 @@ const sections: { title: string; body: string }[] = [
   },
   {
     title: "Sharing of Information",
-    body: "We do not sell your personal information. We may share information with trusted service partners only as needed to fulfil your order or support (for example logistics, payment processors, or account activation workflows), and with authorities when required by law. Where Starlink or other third-party platform accounts are involved, their own terms and privacy practices also apply to data processed on those platforms.",
+    body: "We do not sell your personal information. We may share information with trusted service partners only as needed to fulfil your order or support (for example logistics, payment processors, email delivery providers, or account assistance workflows), and with authorities when required by law. Where Resend, Starlink or another third-party platform is involved, its own terms and privacy practices also apply to data it processes.",
   },
   {
     title: "Cookies and Website Analytics",
-    body: "Our website may use cookies or similar technologies that are necessary for the site to function, and may use analytics tools to understand how pages are used so we can improve performance and content. You can control cookies through your browser settings.",
+    body: "Our website may use cookies or similar technologies that are necessary for the site to function, and may use analytics tools to understand how pages are used so we can improve performance and content. Enquiry names, phone numbers, email addresses and message contents are not sent to analytics platforms. You can control cookies through your browser settings.",
   },
   {
     title: "Data Retention",

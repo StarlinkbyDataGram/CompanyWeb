@@ -5,12 +5,16 @@ import { getServiceSeoContent } from "@/data/service-seo-content";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
 import Picture from "@/components/site/Picture";
-import { BRAND_NAME, SITE_URL } from "@/lib/site";
+import { BRAND_NAME, BUSINESS_PHONE_E164, SITE_URL } from "@/lib/site";
+import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
+import ProjectEvidence from "@/components/projects/ProjectEvidence";
+import { commercialServiceProfiles } from "@/data/service-commercial";
 
 export default function ServiceDetail() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
   const seoExtra = getServiceSeoContent(slug);
+  const commercialProfile = slug ? commercialServiceProfiles[slug] : undefined;
 
   if (!service) {
     return (
@@ -40,16 +44,10 @@ export default function ServiceDetail() {
         "@type": "Organization",
         name: BRAND_NAME,
         url: SITE_URL,
-        telephone: "+2349060976424",
+        telephone: BUSINESS_PHONE_E164,
       },
-      serviceType: "Starlink installation",
+      serviceType: commercialProfile?.primaryIntent ?? "Connectivity installation and assessment",
       url: absoluteUrl,
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "NGN",
-        availability: "https://schema.org/Available",
-        url: absoluteUrl,
-      },
     }),
     [absoluteUrl, service.description, service.short, service.title]
   );
@@ -89,14 +87,14 @@ export default function ServiceDetail() {
     return parts;
   }, [breadcrumb, faqSchema, serviceSchema]);
 
-  const metaDescription = (() => {
+  const metaDescription = commercialProfile?.metaDescription ?? (() => {
     const base = service.short ?? service.description;
     const suffix = " Get a free site survey today from DataGram.";
     const combined = `${base} ${suffix}`.trim();
     return combined.length > 160 ? `${combined.slice(0, 157)}…` : combined;
   })();
 
-  const title = `${service.title} | Starlink Installation Nigeria | DataGram`;
+  const title = commercialProfile?.seoTitle ?? `${service.title} | Connectivity Services Nigeria | DataGram`;
 
   return (
     <section className="py-16">
@@ -127,6 +125,8 @@ export default function ServiceDetail() {
               </ul>
             </div>
           )}
+
+          {commercialProfile && <section className="rounded-2xl border bg-muted/30 p-6"><p className="text-xs font-semibold uppercase tracking-wider text-primary">Commercial search intent</p><h2 className="mt-2 text-2xl font-bold">Who this service is designed for</h2><div className="mt-4 grid gap-6 md:grid-cols-2"><div><h3 className="font-semibold">Typical customers</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-foreground/80">{commercialProfile.targetCustomers.map((item) => <li key={item}>{item}</li>)}</ul></div><div><h3 className="font-semibold">What must be assessed</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-foreground/80">{commercialProfile.assessmentFactors.map((item) => <li key={item}>{item}</li>)}</ul></div></div>{commercialProfile.phase3Tool && <div data-phase3-tool={commercialProfile.phase3Tool} className="mt-5 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">Power runtime estimator integration point reserved for Phase 3. No non-functional control is displayed.</div>}</section>}
 
           {seoExtra?.sections.map((section) => (
             <section key={section.heading}>
@@ -167,6 +167,10 @@ export default function ServiceDetail() {
               </Button>
             </div>
           </div>
+
+          <ProjectEvidence serviceSlug={service.slug} limit={3} />
+
+          <EnquiryPanel context={{ type: "service", subject: service.title, contextId: service.id, sourcePath: canonicalPath }} />
 
           <p className="text-sm text-foreground/70">
             For official hardware specifications and subscription classes, also reference{" "}

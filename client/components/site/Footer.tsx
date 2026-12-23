@@ -7,6 +7,7 @@ import {
   BUSINESS_PHONE_DISPLAY,
   BUSINESS_PHONE_E164,
   LEGAL_BUSINESS_NAME,
+  WHATSAPP_URL,
 } from "@/lib/site";
 
 export default function Footer() {
@@ -152,7 +153,7 @@ export default function Footer() {
               </p>
               <p>
                 WhatsApp:{" "}
-                <a className="hover:text-foreground transition-colors" href="https://wa.me/2349060976424" target="_blank" rel="noreferrer">
+                <a className="hover:text-foreground transition-colors" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                   Chat on WhatsApp
                 </a>
               </p>

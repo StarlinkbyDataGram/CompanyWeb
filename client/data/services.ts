@@ -27,7 +27,7 @@ export const services: Service[] = [
   {
     id: "whole-premises",
     slug: "whole-premises",
-    title: "Whole-Premises WiFi Coverage",
+    title: "Whole-Building WiFi Design & Installation",
     short:
       "Mesh and access-point design so Starlink (or fibre) actually reaches every room, not only the hallway by the router.",
     description:
@@ -39,28 +39,28 @@ export const services: Service[] = [
   {
     id: "long-range",
     slug: "long-range",
-    title: "Long-Range WiFi Extension (up to 10km)",
-    short: "Point-to-point links that carry Starlink or fibre WiFi to distant buildings when mesh alone is not enough.",
+    title: "Long-Range & Point-to-Point Networking",
+    short: "Survey-led wireless links between separate buildings where mesh alone is not appropriate.",
     description:
-      "When a gatehouse, warehouse, or second building sits beyond mesh range, we design point-to-point WiFi links — up to about 10 km with clear line of sight — so the same Starlink or fibre backhaul can serve multiple structures without a second dish on every roof.",
+      "When a gatehouse, warehouse, or second building sits beyond mesh range, we assess point-to-point wireless links so an existing connection can serve multiple structures. Feasibility, distance, throughput and equipment depend on line of sight, interference, terrain, mounting height and a site assessment.",
     highlights: ["Point-to-point links", "Line-of-sight planning", "High-throughput radios"],
     image: "/images/Long-Range.jpeg",
   },
   {
     id: "wisp-setup",
     slug: "wisp-setup",
-    title: "WISP Business Setup",
+    title: "WISP Technical Feasibility Assessment",
     short:
-      "Guidance and technical setup to start an internet resale business using Starlink and fiber.",
+      "Preliminary technical planning for prospective wireless networks, subject to provider terms and independent regulatory confirmation.",
     description:
-      "We help set up a Wireless Internet Service Provider (WISP) business using Starlink and fiber technology, enabling you to sell internet services to others via voucher systems and managed infrastructure.",
+      "DataGram can assess topology, backhaul, coverage and equipment for a prospective wireless network. This is not a promise that resale is permitted or commercially feasible: customers must independently confirm licensing, spectrum, provider terms and other regulatory requirements before deployment.",
     highlights: ["Billing & vouchers", "Network design", "Reseller support"],
     image: "/images/WIFIWISP.jpeg",
   },
   {
     id: "backup-power",
     slug: "backup-power",
-    title: "24/7 Backup Power",
+    title: "Connectivity Power Resilience Planning",
     short:
       "UPS and backup power sized so Starlink survives NEPA flickers and generator changeovers without mysterious offline loops.",
     description:

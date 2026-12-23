@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import { 
   getAdminData, 
@@ -15,13 +14,27 @@ import { getBlog, getAdminBlog, saveAdminBlog } from "./routes/blog";
 import { getFaqs, getAdminFaqs, saveAdminFaqs } from "./routes/faqs";
 import { getTestimonials, getAdminTestimonials, saveAdminTestimonials } from "./routes/testimonials";
 import { getGoogleReviews, googleReviewsOptions } from "./routes/google-reviews";
+import { getEnquiryConfiguration, submitEmailEnquiry } from "./routes/enquiries";
 
 export function createServer() {
   const app = express();
 
   // Middleware
-  app.use(cors());
-  app.use(express.json());
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1);
+  app.use((req, res, next) => {
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    res.setHeader("Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.elfsight.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.elfsight.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
+    const origin = req.get("origin");
+    const allowed = new Set([process.env.SITE_URL, "https://www.datagram.ng", "https://datagram.ng", "http://localhost:8080"].filter(Boolean));
+    if (origin && allowed.has(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    next();
+  });
+  app.use(express.json({ limit: "16kb" }));
   app.use(express.urlencoded({ extended: true }));
 
   // Example API routes
@@ -41,6 +54,8 @@ export function createServer() {
   app.get("/api/testimonials", getTestimonials);
   app.options("/api/google-reviews", googleReviewsOptions);
   app.get("/api/google-reviews", getGoogleReviews);
+  app.get("/api/enquiries/config", getEnquiryConfiguration);
+  app.post("/api/enquiries/email", submitEmailEnquiry);
 
   // Admin products API (protected)
   app.get("/api/admin/products", requireAdmin, getAdminProducts);

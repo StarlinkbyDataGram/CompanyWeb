@@ -7,6 +7,7 @@ import { Phone, MessageCircle, Info } from "lucide-react";
 import useInView from "@/hooks/use-inview";
 import { cropFromSrc } from "@/lib/image-crop";
 import { COMMERCIAL_RULES } from "@/data/commercial";
+import { BUSINESS_PHONE_E164, whatsappUrl } from "@/lib/site";
 
 export default function ProductCard({ product, iconActions }: { product: Product; iconActions?: boolean }) {
   const { ref, inView } = useInView<HTMLDivElement>();
@@ -56,21 +57,21 @@ export default function ProductCard({ product, iconActions }: { product: Product
           {iconActions ? (
             <>
               <Button
+                asChild
                 variant="outline"
                 className="h-11 w-12 border-white/40 bg-white/10 p-0 text-white hover:bg-white/20"
               >
-                <a href="tel:+2349060976424" aria-label="Call" data-product-id={product.id} data-analytics-placement="product_card">
+                <a href={`tel:${BUSINESS_PHONE_E164}`} aria-label="Call" data-product-id={product.id} data-analytics-placement="product_card">
                   <Phone className="mx-auto h-4 w-4" />
                 </a>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 className="h-11 w-12 border-white/40 bg-white/10 p-0 text-white hover:bg-white/20"
               >
                 <a
-                  href={`https://wa.me/2349060976424?text=${encodeURIComponent(
-                    `Hello Starlink, I'm interested in ${product.name}`
-                  )}`}
+                  href={whatsappUrl(`Hello DataGram, I'm interested in ${product.name}`)}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="WhatsApp"
@@ -87,16 +88,14 @@ export default function ProductCard({ product, iconActions }: { product: Product
                 asChild
                 className="flex-1 border border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
-                <a href="tel:+2349060976424" data-product-id={product.id} data-analytics-placement="product_card">Call</a>
+                <a href={`tel:${BUSINESS_PHONE_E164}`} data-product-id={product.id} data-analytics-placement="product_card">Call</a>
               </Button>
               <Button
                 asChild
                 className="flex-1 border border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
                 <a
-                  href={`https://wa.me/2349060976424?text=${encodeURIComponent(
-                    `Hello Starlink, I'm interested in ${product.name}`
-                  )}`}
+                  href={whatsappUrl(`Hello DataGram, I'm interested in ${product.name}`)}
                   target="_blank"
                   rel="noreferrer"
                   data-product-id={product.id}

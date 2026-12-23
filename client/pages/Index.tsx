@@ -384,7 +384,7 @@ function HomeIntroSection() {
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#000080]/20 bg-[#000080]/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#000080]">
               <MapPin className="h-3.5 w-3.5" aria-hidden />
-              Nationwide coverage
+              Survey-led field service
             </p>
             <h1
               id="home-intro-heading"
@@ -394,10 +394,9 @@ function HomeIntroSection() {
             </h1>
             <p className="mt-5 text-base leading-relaxed text-foreground/80 md:text-lg">
               <strong className="text-foreground">{BRAND_NAME}</strong> is a Starlink installer Nigeria teams rely on for
-              honest surveys, weatherproof cabling, and documented handovers. We sell genuine kits, extend WiFi across
+              practical surveys, weather-aware cabling, and documented handovers. We supply listed kits, extend WiFi across
               estates, design hybrid fiber plus Starlink failover, and keep businesses online with backup power options.
-              Serving customers who say things like “Starlink installation near me” in our core metros and nationwide field
-              deployments.
+              Serving confirmed locations through scheduled field deployments and remote assistance where appropriate.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {INTRO_CITY_LINKS.map((city) => (
@@ -437,7 +436,7 @@ function HomeIntroSection() {
                   schools, clinics, factories, and creative studios.
                 </p>
                 <Button asChild className="w-full sm:w-auto" variant="secondary">
-                  <Link to="/contact">Request a free site survey</Link>
+                  <Link to="/contact">Request a site assessment</Link>
                 </Button>
               </CardContent>
             </Card>

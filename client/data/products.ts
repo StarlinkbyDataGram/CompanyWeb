@@ -23,7 +23,7 @@ const productSeeds: Omit<Product, "commercial">[] = [
     price: "N750,000",
     short: "High-speed Starlink kit with Wi‑Fi 6, IP67 rating and professional installation options.",
     description:
-      "High‑speed, low‑latency Starlink kit with rugged IP67 dish, Wi‑Fi 6 router and dual Ethernet. Typical 220/25 Mbps and 20–40 ms latency — ideal for homes and small businesses; professional installation available.",
+      "Starlink kit with an IP67-rated dish, Wi‑Fi 6 router and dual Ethernet. Actual service performance varies by plan, congestion, sky view, weather and location; professional installation is available separately.",
     specs: {
       "Dimensions": "594 x 383 x 39.7 mm (23.4\" x 15.07\" x 1.5\")",
       "Weight": "4.2 kg (7.9 lbs) with cable, 2.9 kg (6.4 lbs) without cable",
@@ -31,8 +31,7 @@ const productSeeds: Omit<Product, "commercial">[] = [
       "IP Rating": "IP67 dust and water resistant",
       "Power Consumption": "75-100W",
       "WiFi": "Wi-Fi 6 (802.11ax), tri-band, 4 x 4 MU-MIMO, WPA2 security",
-      "Speed": "Up to 220 Mbps download, up to 25 Mbps upload",
-      "Latency": "20-40 ms",
+      "Service Performance": "Varies by plan, congestion, sky view, weather and location; no speed or latency is guaranteed",
       "Connectivity": "2 x RJ45 Ethernet ports, Wi-Fi 6, up to 235 devices",
       "Operating Temperature": "-30°C to 50°C (-22°F to 122°F)",
       "Wind Resistance": "Operational up to 96 kph (60 mph)"
@@ -63,8 +62,7 @@ const productSeeds: Omit<Product, "commercial">[] = [
     specs: {
       Dimensions: "22.6 x 20.1 x 1.6 inches",
       Weight: "13 pounds",
-      Speed: "Up to 1000 Mbps download, up to 25 Mbps upload",
-      Latency: "20-40 ms",
+      "Service Performance": "Varies by plan, congestion, sky view, weather, motion and location; no speed or latency is guaranteed",
       "Field of View": "140°",
       "Environmental Rating": "IP56",
       "Power Consumption": "110-150 W/hour",
@@ -102,8 +100,7 @@ const productSeeds: Omit<Product, "commercial">[] = [
     specs: {
       Size: "11.8 x 10.2 inches; 1.5 inches thick",
       Weight: "2.6 pounds (with kickstand)",
-      Speed: "Up to 100 Mbps download, 20 Mbps upload",
-      Latency: "~20 ms",
+      "Service Performance": "Varies by plan, congestion, sky view, weather and location; no speed or latency is guaranteed",
       Power: "External power supply (12–48V compatible); 20–40W",
       WiFi: "Integrated dual-band Wi‑Fi 5; supports up to 128 devices",
       "Field of View": "110°",

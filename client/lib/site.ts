@@ -14,6 +14,10 @@ export const BUSINESS_PHONE_DISPLAY = "+234 906 097 6424";
 export const BUSINESS_EMAIL = "info@datagram.ng";
 export const WHATSAPP_URL = "https://wa.me/2349060976424";
 
+export function whatsappUrl(message: string) {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}
+
 /** Country-only for schema — no published street address */
 export const BUSINESS_ADDRESS_COUNTRY = "NG" as const;
 

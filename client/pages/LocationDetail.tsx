@@ -3,7 +3,8 @@ import Seo from "@/components/Seo";
 import { getLocationBySlug } from "@/data/locations";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/button";
-import { SITE_URL } from "@/lib/site";
+import { BUSINESS_PHONE_E164, SITE_URL } from "@/lib/site";
+import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
 
 export default function LocationDetail() {
   const { slug } = useParams();
@@ -35,7 +36,7 @@ export default function LocationDetail() {
       "@type": "Organization",
       name: "DataGram",
       url: SITE_URL,
-      telephone: "+2349060976424",
+      telephone: BUSINESS_PHONE_E164,
     },
     url: `${SITE_URL}${path}`,
   };
@@ -53,7 +54,7 @@ export default function LocationDetail() {
   const localFaqs = [
     {
       q: `How fast can DataGram survey Starlink in ${location.name}?`,
-      a: "Most surveys are booked within a few business days depending on roof access and weather. WhatsApp your address and photos for the fastest slot.",
+      a: "Scheduling depends on crew routing, roof access, weather and the exact address. Share the location and photos so DataGram can confirm availability.",
     },
     {
       q: `Does DataGram handle estates and landlords in ${location.name}?`,
@@ -61,7 +62,7 @@ export default function LocationDetail() {
     },
     {
       q: "Can businesses request after-hours installation?",
-      a: "We schedule commercial windows when estates require night work or when downtime must be minimized. Mention SLA needs when you contact us.",
+      a: "Share the required work window during assessment. DataGram will confirm whether the timing and location can be supported before quotation.",
     },
   ];
 
@@ -129,6 +130,8 @@ export default function LocationDetail() {
               </div>
             ))}
 
+            <section className="rounded-2xl border bg-muted/30 p-6"><h2 className="text-2xl font-bold">What location confirmation covers</h2><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div><h3 className="font-semibold">Equipment delivery</h3><p className="mt-1 text-sm text-muted-foreground">Stock and delivery route are confirmed before payment.</p></div><div><h3 className="font-semibold">Installation attendance</h3><p className="mt-1 text-sm text-muted-foreground">Crew coverage, access and travel scope require confirmation.</p></div><div><h3 className="font-semibold">Remote assistance</h3><p className="mt-1 text-sm text-muted-foreground">Suitable account and troubleshooting tasks may be handled remotely.</p></div><div><h3 className="font-semibold">Site assessment</h3><p className="mt-1 text-sm text-muted-foreground">Complex roofs, links and networks may require photos or an on-site survey.</p></div></div></section>
+
             <div>
               <h2 className="text-2xl font-bold tracking-tight">Popular services in {location.name}</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground/80">
@@ -161,6 +164,7 @@ export default function LocationDetail() {
               </a>{" "}
               before activating new hardware.
             </p>
+            <EnquiryPanel context={{ type: "location", subject: `service availability in ${location.name}`, contextId: location.slug, sourcePath: path }} />
           </div>
         </section>
       </article>

@@ -11,6 +11,14 @@ export interface Project {
   altTexts: string[];
   internalLink: { label: string; href: string };
   imageFiles: string[];
+  /** Governance fields for new evidence. Existing published records pre-date this schema. */
+  publicationStatus?: 'draft' | 'published' | 'archived';
+  permissionStatus?: 'approved' | 'review-required' | 'restricted';
+  customerRequirement?: string;
+  technicalChallenges?: string[];
+  implementedSolution?: string[];
+  equipmentUsed?: string[];
+  verifiedOutcomes?: string[];
 }
 
 const imageFilesFor = (folder: string): string[] => {
