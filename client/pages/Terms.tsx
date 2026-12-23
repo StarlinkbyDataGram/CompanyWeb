@@ -60,8 +60,8 @@ const clauses: Clause[] = [
   {
     title: "Payment Terms",
     lead: [
-      "4.1. Payment for gadgets/equipment and subscriptions is 100% in advance, unless DataGram expressly agrees otherwise in writing.",
-      "4.2. DataGram is not obligated to purchase, deploy, activate, configure or release equipment or commence a subscription before the required payment has been received.",
+      "4.1. Payment for equipment and DataGram services is 100% in advance, unless DataGram expressly agrees otherwise in writing. Applicable VAT is charged by DataGram.",
+      "4.2. DataGram is not obligated to purchase, deploy, activate, configure or release equipment or commence paid assistance before the required payment has been received.",
       "4.3. Payment shall be made through payment channels approved by DataGram.",
       "4.4. A payment shall be considered received only when cleared and confirmed by DataGram or its authorized payment provider.",
       "4.5. Bank charges, transaction charges and other payment-related costs may be borne by the Client where applicable.",
@@ -69,16 +69,16 @@ const clauses: Clause[] = [
     ],
   },
   {
-    title: "Subscription Renewal",
+    title: "Starlink Subscription Billing",
     lead: [
-      "5.1. DataGram may issue a subscription invoice approximately 5–10 days before the subscription expiry date.",
-      "5.2. The Client is responsible for ensuring that payment is made before the subscription expires.",
-      "5.3. Subscription renewal is subject to receipt of full payment.",
-      "5.4. All outstanding balances owed to DataGram must be fully paid before any subscription is renewed or a new subscription term commences.",
-      "5.5. Outstanding balances may include:",
+      "5.1. DataGram does not sell Starlink subscriptions. Starlink subscription charges are billed by and paid directly to Starlink by the Client.",
+      "5.2. The Client is responsible for maintaining the Starlink account and completing subscription payments before they are due.",
+      "5.3. DataGram may provide separately charged account or plan assistance, but cannot guarantee plan eligibility, availability, renewal or service continuity.",
+      "5.4. Installation, equipment and assistance charges owed to DataGram are separate from Starlink subscription charges.",
+      "5.5. Outstanding DataGram balances may include:",
     ],
     bullets: [
-      "Previous subscription invoices;",
+      "Previous account or plan assistance invoices;",
       "Equipment charges;",
       "Installation charges;",
       "Service charges;",
@@ -406,7 +406,7 @@ const clauses: Clause[] = [
   {
     title: "Data and Privacy",
     lead: [
-      "29.1. DataGram may collect and process information necessary to provide Services, process payments, manage subscriptions, provide support, communicate with Clients and comply with applicable laws.",
+      "29.1. DataGram may collect and process information necessary to provide Services, process DataGram payments, provide account or plan assistance, provide support, communicate with Clients and comply with applicable laws.",
       "29.2. DataGram shall handle personal information in accordance with applicable Nigerian data-protection requirements and its applicable Privacy Policy.",
       "29.3. The Client shall ensure that it has the necessary authority to provide personal information belonging to employees, users or other persons to DataGram.",
     ],

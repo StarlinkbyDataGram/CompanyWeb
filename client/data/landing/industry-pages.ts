@@ -102,7 +102,7 @@ const priorityPlanServiceSchema = {
     url: "https://www.datagram.ng",
   },
   description:
-    "DataGram activates and manages Starlink Priority Plans for Nigerian customers in Lagos, Abuja, Port Harcourt, and nationwide.",
+    "DataGram provides separately charged assistance with available Starlink Priority plan workflows for customers in confirmed service locations. Subscription billing remains directly with Starlink.",
 };
 
 const repairRelocationServiceSchema = {
@@ -2060,7 +2060,7 @@ export const industryLandingPages: IndustryLandingConfig[] = [
     ctaBanner: {
       title: "Ready to Get Connected?",
       body:
-        "DataGram activates Priority Plans across Lagos, Abuja, Port Harcourt, and nationwide.",
+        "DataGram assists with available Priority plan workflows in confirmed service locations; Starlink bills the subscription directly.",
       buttonLabel: "Book a Free Survey",
       href: "/contact",
     },

@@ -10,6 +10,7 @@ import { Plus, Edit, Trash2, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Product } from "@/data/products";
 import { products as initialProducts } from "@/data/products";
+import { createProductCommercialProfile } from "@/data/commercial";
 
 export default function AdminProducts() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -104,6 +105,12 @@ export default function AdminProducts() {
       specs: formData.specs || {},
       whatsInBox: formData.whatsInBox || [],
       installationAvailable: formData.installationAvailable || '',
+      commercial:
+        formData.commercial ||
+        createProductCommercialProfile(
+          editingProduct?.id || `product-${Date.now()}`,
+          formData.price!,
+        ),
       ...(image ? { image } : {}),
       ...(images.length ? { images } : {}),
     };

@@ -25,7 +25,7 @@ export const serviceLocations: ServiceLocation[] = [
     title: "Starlink Installation Abuja | Certified Installers | DataGram Nigeria",
     metaDescription:
       "Book Starlink installation in Abuja, FCT. Site surveys, rooftop mounting, mesh WiFi, and business failover by DataGram. Get a free site survey today.",
-    headline: "Starlink installation in Abuja by certified DataGram installers",
+    headline: "Starlink installation in Abuja by DataGram field installers",
     intro:
       "Abuja homes, embassies, schools, and remote offices need dependable internet for video calls, cloud apps, and security systems. DataGram provides Starlink installation across the FCT, from Maitama and Wuse to Gwarinpa and airport logistics zones. We speak clearly about sky view, cable routes, and power resilience so you know what to expect before we climb the roof.",
     relatedInstallationPath: "/starlink-installation-abuja",

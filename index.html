@@ -5,15 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="DataGram: Starlink installation Nigeria & Starlink installer Nigeria. Hardware, mesh WiFi, enterprise failover, all 36 states. Get a free site survey today." />
+    content="DataGram: Starlink installation Nigeria & Starlink installer Nigeria. Hardware, mesh WiFi and enterprise failover. Request a site survey." />
   <meta name="robots" content="index,follow" />
   <meta name="google-site-verification" content="mhxD6Iknh-vOJur7XKgmhNeji-uf4b83YRBXydVGkLA" />
   <meta name="keywords"
     content="Starlink installation Nigeria, Starlink installer Nigeria, Starlink installation Abuja, Starlink installation Lagos, buy Starlink Nigeria, Starlink setup Nigeria, Starlink support Nigeria, DataGram" />
   <meta name="theme-color" content="#0040ff" />
   <link rel="apple-touch-icon" sizes="180x180" href="/starlinklogo.png" />
-  <link rel="manifest" hr ef="/manifest.webmanifest" />
-  <!-- Above-the-fold headings use 600/700; regular 400 loads via @font-face + font-display: swap -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- Preload the three site weights so hydration does not introduce a late metric-changing font swap. -->
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
@@ -24,15 +25,19 @@
   <meta property="og:description"
     content="Professional Starlink installation Nigeria-wide. Starlink installer Nigeria team for homes & enterprises. Book a free site survey today." />
   <meta property="og:url" content="https://www.datagram.ng/" />
-  <meta property="og:image" content="https://www.datagram.ng/images/hero-enterprise-marine-hub.w1920.avif" />
+  <meta property="og:image" content="https://www.datagram.ng/images/hero-enterprise-marine-hub.jpg" />
+  <meta property="og:image:secure_url" content="https://www.datagram.ng/images/hero-enterprise-marine-hub.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
   <meta property="og:image:alt" content="DataGram Starlink enterprise and maritime connectivity installation" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Starlink by DataGram: Professional Starlink Installation Across Lagos, Abuja, Port Harcourt, Delta State, South-South & South-East Nigeria" />
   <meta name="twitter:description"
-    content="Starlink installation Nigeria: hardware, certified installers, mesh WiFi, backup power. Serving Lagos, Abuja, PH, Niger Delta & nationwide." />
-  <meta name="twitter:image" content="https://www.datagram.ng/images/hero-enterprise-marine-hub.w1920.avif" />
+    content="Starlink installation Nigeria: hardware, field installation, mesh WiFi and backup power. Serving Lagos, Abuja, Port Harcourt and other scoped locations." />
+  <meta name="twitter:image" content="https://www.datagram.ng/images/hero-enterprise-marine-hub.jpg" />
   <meta name="twitter:image:alt" content="DataGram Starlink enterprise and maritime connectivity installation" />
 
   <!-- Structured Data: LocalBusiness (static shell for crawlers before SPA hydrates) -->
@@ -42,7 +47,7 @@
         "@type": "LocalBusiness",
         "name": "Starlink by DataGram Limited",
         "url": "https://www.datagram.ng",
-        "description": "Professional Starlink installation across Nigeria with hardware sales, mesh WiFi, enterprise failover, and 24/7 support.",
+        "description": "Professional Starlink installation in Nigeria with hardware sales, mesh WiFi, enterprise failover, and technical support.",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "1 SARS Rd, opposite Beverly Plaza",

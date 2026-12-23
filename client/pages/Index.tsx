@@ -47,7 +47,7 @@ const HOME_STATS: StatItem[] = [
   { value: 1000, suffix: "+", label: "Installations Completed" },
   { value: 10, suffix: "km", label: "WiFi Reach" },
   { value: 99.9, suffix: "%", label: "Uptime Targets", decimals: 1 },
-  { value: 24, suffix: "/7", label: "Support Availability" },
+  { value: 6, suffix: " days", label: "Weekly Contact Availability" },
 ];
 
 const PARTNER_LOGOS = [
@@ -132,7 +132,7 @@ export default function Index() {
             "@type": "HowToStep",
             position: 2,
             name: "Site Survey",
-            text: "Our certified engineers will conduct a site survey to determine optimal installation location for your Starlink dish.",
+            text: "Our field engineers conduct a site survey to determine a suitable installation location for your Starlink dish.",
             url: `${SITE_URL}/services`,
           },
           {
@@ -178,7 +178,7 @@ export default function Index() {
             name: "Port Harcourt",
           },
         ],
-        description: "Professional Starlink satellite internet installation and support services across all 36 states in Nigeria",
+        description: "Professional Starlink satellite internet installation and support services for scoped projects in Nigeria",
       },
     ],
     []
@@ -188,7 +188,7 @@ export default function Index() {
     <div className="flex min-h-screen flex-col">
       <Seo
         title="Starlink by DataGram: Professional Starlink Installation Across Lagos, Abuja, Port Harcourt, Delta State, South-South & South-East Nigeria"
-        description="Starlink installation Nigeria & Starlink installer Nigeria: DataGram covers all 36 states with surveys, mounting, mesh WiFi, and enterprise support. Get a free site survey today."
+        description="Starlink installation Nigeria & Starlink installer Nigeria: DataGram provides surveys, mounting, mesh WiFi, and enterprise support for scoped projects. Request a site survey."
         canonical="/"
         schema={faqSchema}
         includeLocalBusinessSchema

@@ -88,7 +88,7 @@ export default function Services() {
 
         <div className="mx-auto mb-10 max-w-4xl text-center text-foreground/80">
           <p>
-            Our certified engineers deploy Starlink hardware, extend WiFi across estates, design WISP infrastructure, and
+            Our field engineers deploy Starlink hardware, extend WiFi across estates, design WISP infrastructure, and
             keep enterprise links online with redundant power. Each service below includes a project discovery session plus
             optional managed support so estates, resorts, oil &amp; gas sites, and campuses stay connected.
           </p>

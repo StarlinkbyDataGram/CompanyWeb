@@ -106,6 +106,8 @@ export default function Seo({
     upsertMeta(head, { property: "og:description", content: desc });
     upsertMeta(head, { property: "og:url", content: canonicalUrl });
     upsertMeta(head, { property: "og:image", content: ogImage });
+    upsertMeta(head, { property: "og:image:secure_url", content: ogImage });
+    upsertMeta(head, { property: "og:image:type", content: imageMimeType(ogImage) });
     upsertMeta(head, { property: "og:image:alt", content: title });
 
     if (publishedTime) {
@@ -246,6 +248,14 @@ function resolveUrl(target: string) {
   return `${SITE_URL}${path}`;
 }
 
+function imageMimeType(target: string) {
+  const pathname = target.split(/[?#]/)[0].toLowerCase();
+  if (pathname.endsWith(".png")) return "image/png";
+  if (pathname.endsWith(".webp")) return "image/webp";
+  if (pathname.endsWith(".avif")) return "image/avif";
+  return "image/jpeg";
+}
+
 function buildStructuredData({
   title,
   description,
@@ -324,16 +334,16 @@ function buildStructuredData({
       image,
       description:
         description ||
-        "Professional Starlink installation and internet services across Nigeria. Hardware sales, certified installers, enterprise WiFi, and ongoing support.",
+        "Professional Starlink installation and internet services across Nigeria. Hardware sales, enterprise WiFi, and ongoing support.",
       address: {
         "@type": "PostalAddress",
         ...BUSINESS_ADDRESS,
       },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: "08:00",
-        closes: "23:59",
+        closes: "18:00",
       },
       areaServed: { "@type": "Country", name: "Nigeria" },
       serviceType: "Starlink installation",

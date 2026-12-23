@@ -26,7 +26,7 @@ export function useBlogSearch(articles: SeoArticle[], query: string) {
       // first block text (fast path)
       if (Array.isArray(a.blocks) && a.blocks.length > 0) {
         const first = a.blocks[0];
-        if (first && typeof first.text === "string" && first.text.toLowerCase().includes(q)) return true;
+        if (first && "text" in first && typeof first.text === "string" && first.text.toLowerCase().includes(q)) return true;
       }
 
       // legacy paragraphs

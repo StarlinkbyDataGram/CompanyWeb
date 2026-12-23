@@ -139,10 +139,10 @@ export default function Header() {
       <header className="w-full overflow-visible hidden md:block">
         <div className="w-full border-b bg-gradient-to-b from-background/95 to-secondary/50 backdrop-blur relative overflow-hidden supports-[backdrop-filter]:from-background/80 supports-[backdrop-filter]:to-secondary/40">
           <div className="pointer-events-none absolute inset-0 hidden sm:block">
-            <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[conic-gradient(at_50%_50%,theme(colors.primary/28)_0deg,theme(colors.accent/24)_140deg,transparent_260deg)] blur-3xl animate-slow-spin" />
-            <div className="absolute -bottom-28 -left-24 h-56 w-56 rounded-full bg-[radial-gradient(circle_at_30%_30%,theme(colors.blue.500/.28),transparent_60%)] blur-3xl" />
-            <div className="absolute -top-16 left-1/4 h-40 w-40 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_50%,theme(colors.primary/16),transparent_70%)] blur-2xl" />
-            <div className="absolute -inset-x-10 -top-20 h-28 rotate-2 bg-[linear-gradient(90deg,theme(colors.primary/18),transparent,theme(colors.accent/18))] blur-xl animate-ribbon-sweep" />
+            <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[conic-gradient(at_50%_50%,hsl(var(--primary)/.28)_0deg,hsl(var(--accent)/.24)_140deg,transparent_260deg)] blur-3xl animate-slow-spin" />
+            <div className="absolute -bottom-28 -left-24 h-56 w-56 rounded-full bg-[radial-gradient(circle_at_30%_30%,rgb(59_130_246/.28),transparent_60%)] blur-3xl" />
+            <div className="absolute -top-16 left-1/4 h-40 w-40 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/.16),transparent_70%)] blur-2xl" />
+            <div className="absolute -inset-x-10 -top-20 h-28 rotate-2 bg-[linear-gradient(90deg,hsl(var(--primary)/.18),transparent,hsl(var(--accent)/.18))] blur-xl animate-ribbon-sweep" />
             <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
           </div>
           <div className="container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0 px-4 sm:px-6 md:px-10 py-2 sm:py-3 text-base font-semibold relative">

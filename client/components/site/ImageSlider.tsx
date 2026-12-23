@@ -43,7 +43,7 @@ export default function ImageSlider({
         {images.map((src, i) => (
           <div
             key={src + i}
-            className={`absolute inset-0 z-0 transition-opacity duration-300 ease-[cubic-bezier(.22,.9,.33,1)] ${i === index ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 z-0 transition-opacity duration-300 ease-out ${i === index ? "opacity-100" : "opacity-0"}`}
             style={{
               backgroundImage: `url(${src})`,
               backgroundSize: "cover",

@@ -5,7 +5,9 @@ import { createServer } from "./server";
 
 // https://vitejs.dev/config/
 export default defineConfig(async ({ mode }) => {
-  const plugins: Plugin[] = [react(), expressPlugin()];
+  // Some plugin packages resolve a nested Vite type; keep the runtime-safe plugin list
+  // flexible while the config return remains validated by defineConfig.
+  const plugins: any[] = [react(), expressPlugin()];
   // Dev-only bundle report. Does not change emitted JS. Set ANALYZE=1.
   if (process.env.ANALYZE === "1") {
     const { visualizer } = await import("rollup-plugin-visualizer");

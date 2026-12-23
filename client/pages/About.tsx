@@ -10,7 +10,7 @@ export default function About() {
     <div className="flex flex-col">
       <Seo
         title="About DataGram | Starlink Installer Nigeria | Company & Team"
-        description="Meet DataGram: Starlink installation Nigeria experts—certified field engineers, enterprise WiFi, WISP enablement, and 24/7 support. Trusted Starlink installer Nigeria-wide."
+        description="Meet DataGram: Starlink installation Nigeria field engineers, enterprise WiFi, WISP enablement, and technical support. Serving projects across Nigeria."
       />
       <section id="introduction" className="relative overflow-hidden scroll-mt-24 bg-[#000080] text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,170,255,0.25)_0%,_rgba(0,0,128,0.65)_45%,_rgba(0,0,60,0.95)_100%)]" aria-hidden />
@@ -75,14 +75,14 @@ export default function About() {
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#000080] md:text-4xl">Measurable impact for every deployment</h2>
               </div>
               <p className="max-w-md text-sm text-slate-600">
-                From bespoke site surveys to long-range extensions, our team pairs certified expertise with measurable outcomes that clients can trust.
+                From bespoke site surveys to long-range extensions, our team pairs field experience with measurable outcomes that clients can assess.
               </p>
             </div>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <Stat kpi="1000+" label="Installations Completed" />
               <Stat kpi="10km" label="WiFi Reach" />
               <Stat kpi="99.9%" label="Uptime Targets" />
-              <Stat kpi="24/7" label="Support Availability" />
+              <Stat kpi="Mon–Sat" label="Published Contact Hours" />
             </div>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function About() {
                 </li>
                 <li className="flex gap-3">
                   <Users className="mt-1 h-4 w-4 flex-shrink-0 text-white" />
-                  Human-centered delivery with certified field engineers and transparent SLAs.
+                  Human-centered delivery with experienced field engineers and transparent project scopes.
                 </li>
                 <li className="flex gap-3">
                   <Globe className="mt-1 h-4 w-4 flex-shrink-0 text-white" />
@@ -252,7 +252,7 @@ export default function About() {
           <div className="grid gap-6 md:grid-cols-3">
             <TimelineItem year="2018" title="Founding" text="Began delivering connectivity projects and building field expertise." />
             <TimelineItem year="2021" title="Starlink Era" text="Scaled Starlink distribution and professional installations." />
-            <TimelineItem year="2023–Now" title="Enterprise Expansion" text="WISP enablement, managed networks, and 24/7 support at scale." />
+            <TimelineItem year="2023–Now" title="Enterprise Expansion" text="WISP enablement, managed networks, and ongoing technical support." />
           </div>
         </div>
       </section>

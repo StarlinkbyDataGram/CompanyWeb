@@ -13,6 +13,7 @@ import Header from "@/components/site/Header";
 import Picture from "@/components/site/Picture";
 import Footer from "@/components/site/Footer";
 import Analytics from "@/components/Analytics";
+import { cn } from "@/lib/utils";
 import Index from "./pages/Index";
 import { lazyNamed, lazyRoute } from "@/lib/lazy-route";
 import { INDUSTRY_LANDING_PATHS, REGIONAL_LANDING_PATHS } from "@/data/landing/landing-paths";
@@ -75,10 +76,10 @@ function useDeferredWidget() {
     window.addEventListener("pointerdown", onPointer, { once: true, passive: true });
     window.addEventListener("keydown", onKey, { once: true });
     const armIdle = () => {
-      if ("requestIdleCallback" in window) {
+      if (typeof window.requestIdleCallback === "function") {
         window.requestIdleCallback(() => finish(), { timeout: 2000 });
       } else {
-        window.setTimeout(finish, 200);
+        globalThis.setTimeout(finish, 200);
       }
     };
     if (document.readyState === "complete") armIdle();
@@ -125,7 +126,10 @@ const AppContent = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={motionNav ? { opacity: 0, y: -20 } : undefined}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className={motionNav ? "page-animate" : undefined}
+            className={cn(
+              "min-h-[calc(100svh-4rem)]",
+              motionNav && "page-animate",
+            )}
           >
             <Suspense fallback={null}>
               <Routes location={location}>
@@ -304,7 +308,7 @@ const FloatingContact = () => {
           </span>
         ) : (
           <span className="absolute right-full mr-2 lg:right-auto lg:mr-0 lg:left-full lg:ml-2 whitespace-nowrap rounded-md bg-gray-900 px-3 py-1.5 text-sm text-white shadow-lg opacity-100 transition-opacity duration-200 pointer-events-none">
-            24/7 Support
+            Contact Support
           </span>
         )}
 
@@ -347,10 +351,10 @@ const FloatingContact = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Analytics />
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Analytics />
         <AppContent />
       </BrowserRouter>
     </TooltipProvider>

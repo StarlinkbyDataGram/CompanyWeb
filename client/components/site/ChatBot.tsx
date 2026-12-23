@@ -76,7 +76,7 @@ const knowledgeBase: KBEntry[] = [
   {
     patterns: ["service", "services", "what do you do", "what do you offer", "offer", "solution"],
     response:
-      "🛠 **Our Services at Datagram:**\n\n1. **Sales, Delivery & Installation** — Starlink hardware delivered and professionally installed\n2. **Whole-Premises WiFi Coverage** — Mesh networking for entire homes/offices\n3. **Long-Range WiFi (up to 10km)** — Point-to-point links for large properties\n4. **WISP Business Setup** — Start your own internet resale business\n5. **24/7 Backup Power** — Keep Starlink online during NEPA outages\n6. **Starlink Accessories** — Cables, access points, mesh systems\n7. **Global Roaming Subscriptions** — Use Starlink on sea, air & land\n8. **Enterprise Plans (up to 1000Mbps)** — Business-grade with SLA\n9. **Subscription Management** — Home, Business & Organization plans",
+      "🛠 **Our Services at DataGram:**\n\n1. **Sales, Delivery & Installation** — equipment and installation priced separately\n2. **Whole-Premises WiFi Coverage** — mesh networking for homes and offices\n3. **Long-Range WiFi** — surveyed point-to-point links where line of sight allows\n4. **WISP Network Setup** — technical design subject to provider terms and local requirements\n5. **Backup Power** — UPS and battery systems sized to the site\n6. **Starlink Accessories** — cables, access points and mesh systems\n7. **Roaming & Maritime Plan Assistance** — subject to current Starlink terms\n8. **Enterprise Connectivity Planning** — performance varies by plan and site\n9. **Account & Plan Assistance** — subscriptions are paid directly to Starlink",
     links: [{ label: "View All Services", href: "/services" }],
   },
 
@@ -138,7 +138,7 @@ const knowledgeBase: KBEntry[] = [
   {
     patterns: ["about", "who are you", "who is datagram", "datagram", "company", "about you", "tell me about"],
     response:
-      "🏢 **About Datagram**\n\nDatagram is **Nigeria's trusted Starlink sales and installation company**. We help homes, businesses, schools, hospitals, and organisations across Nigeria get connected with high-speed Starlink satellite internet.\n\n**Our Mission:** Deliver reliable, high-speed internet across Nigeria — from Lagos to Maiduguri, Abuja to Warri.\n\n**What makes us different:**\n✅ Genuine Starlink hardware\n✅ Professional installation nationwide\n✅ 24/7 support\n✅ Experts in Starlink, WISP & mesh networking",
+      "🏢 **About DataGram**\n\nDataGram supplies and installs Starlink hardware and supporting networks for homes, businesses and organisations in Nigeria.\n\n**Our Mission:** Deliver practical connectivity for sites where satellite and well-designed WiFi are a good fit.\n\n**What we provide:**\n✅ Starlink hardware and accessories\n✅ Professional installation in confirmed locations\n✅ Published Mon–Sat contact hours\n✅ Starlink, WISP and mesh networking experience",
     links: [{ label: "About Datagram", href: "/about" }],
   },
 
@@ -209,7 +209,7 @@ const knowledgeBase: KBEntry[] = [
   {
     patterns: ["whatsapp", "wa", "chat", "message", "dm"],
     response:
-      "💬 **Chat with us on WhatsApp!**\n\nThe fastest way to reach Datagram:\n📱 **+234 906 097 6424**\n\nWe're available 24/7 on WhatsApp for:\n• Product inquiries & pricing\n• Installation bookings\n• Technical support\n• Custom quotes for businesses",
+      "💬 **Chat with us on WhatsApp!**\n\nThe fastest way to reach DataGram:\n📱 **+234 906 097 6424**\n\nPublished contact hours are Mon–Sat, 08:00–18:00 WAT. Message us for:\n• Product enquiries and current pricing\n• Installation bookings\n• Technical support\n• Business quotations",
     links: [{ label: "Open WhatsApp", href: "https://wa.me/2349060976424?text=Hello%20Datagram%2C%20I%20need%20Starlink%20assistance." }],
   },
 

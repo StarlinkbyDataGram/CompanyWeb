@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import Picture from "@/components/site/Picture";
 import { Instagram } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   BRAND_NAME,
   BUSINESS_EMAIL,
@@ -22,14 +20,16 @@ export default function Footer() {
                 <span className="inline-flex size-2 rounded-full bg-white" />
                 Stay in the loop
               </div>
-              <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl text-white">Subscribe to our newsletter</h2>
-              <p className="mt-2 text-base text-white/80">Get updates on new products, services, and connectivity tips. No spam.</p>
+              <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl text-white">Connectivity guides without the sales noise</h2>
+              <p className="mt-2 text-base text-white/80">Read practical guidance on Starlink hardware, installation, Wi-Fi and resilient connectivity.</p>
             </div>
             <div className="w-full md:ml-auto md:justify-end flex">
-              <form className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
-                <Input type="email" placeholder="Enter your email" className="w-full sm:w-auto flex-1 bg-white/95 text-[#000080] placeholder:text-[#000080]/60" />
-                <Button>Subscribe</Button>
-              </form>
+              <Link
+                to="/blog"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-white px-6 py-3 font-semibold text-[#000080] transition-colors hover:bg-white/90"
+              >
+                Browse connectivity guides
+              </Link>
             </div>
           </div>
         </div>
@@ -97,11 +97,6 @@ export default function Footer() {
               <li>
                 <Link className="hover:text-foreground transition-colors" to="/gallery">
                   Installation gallery
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-foreground transition-colors" to="/admin/login">
-                  Admin
                 </Link>
               </li>
             </ul>

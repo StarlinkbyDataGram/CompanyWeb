@@ -1,3 +1,5 @@
+import { createProductCommercialProfile, type ProductCommercialProfile } from "./commercial";
+
 export type Product = {
   id: string;
   slug: string;
@@ -10,9 +12,10 @@ export type Product = {
   installationAvailable: string;
   image?: string;
   images?: string[];
+  commercial: ProductCommercialProfile;
 };
 
-export const products: Product[] = [
+const productSeeds: Omit<Product, "commercial">[] = [
   {
     id: "starlink-gen3v4",
     slug: "starlink-gen3v4",
@@ -263,3 +266,8 @@ export const products: Product[] = [
     ],
   },
 ];
+
+export const products: Product[] = productSeeds.map((product) => ({
+  ...product,
+  commercial: createProductCommercialProfile(product.id, product.price),
+}));

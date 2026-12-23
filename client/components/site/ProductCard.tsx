@@ -6,6 +6,7 @@ import { Phone, MessageCircle, Info } from "lucide-react";
 
 import useInView from "@/hooks/use-inview";
 import { cropFromSrc } from "@/lib/image-crop";
+import { COMMERCIAL_RULES } from "@/data/commercial";
 
 export default function ProductCard({ product, iconActions }: { product: Product; iconActions?: boolean }) {
   const { ref, inView } = useInView<HTMLDivElement>();
@@ -40,6 +41,9 @@ export default function ProductCard({ product, iconActions }: { product: Product
             </span>
           )}
         </div>
+        <p className="mt-2 text-[11px] leading-relaxed text-white/65">
+          {COMMERCIAL_RULES.equipmentPriceNote} VAT applies.
+        </p>
         <div className="mt-5 flex gap-3">
           <Button
             asChild
@@ -55,7 +59,7 @@ export default function ProductCard({ product, iconActions }: { product: Product
                 variant="outline"
                 className="h-11 w-12 border-white/40 bg-white/10 p-0 text-white hover:bg-white/20"
               >
-                <a href="tel:+2349060976424" aria-label="Call">
+                <a href="tel:+2349060976424" aria-label="Call" data-product-id={product.id} data-analytics-placement="product_card">
                   <Phone className="mx-auto h-4 w-4" />
                 </a>
               </Button>
@@ -70,6 +74,8 @@ export default function ProductCard({ product, iconActions }: { product: Product
                   target="_blank"
                   rel="noreferrer"
                   aria-label="WhatsApp"
+                  data-product-id={product.id}
+                  data-analytics-placement="product_card"
                 >
                   <MessageCircle className="mx-auto h-4 w-4" />
                 </a>
@@ -81,7 +87,7 @@ export default function ProductCard({ product, iconActions }: { product: Product
                 asChild
                 className="flex-1 border border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
-                <a href="tel:+2349060976424">Call</a>
+                <a href="tel:+2349060976424" data-product-id={product.id} data-analytics-placement="product_card">Call</a>
               </Button>
               <Button
                 asChild
@@ -93,6 +99,8 @@ export default function ProductCard({ product, iconActions }: { product: Product
                   )}`}
                   target="_blank"
                   rel="noreferrer"
+                  data-product-id={product.id}
+                  data-analytics-placement="product_card"
                 >
                   WhatsApp
                 </a>

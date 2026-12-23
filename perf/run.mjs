@@ -18,7 +18,7 @@ import zlib from "zlib";
 import { fileURLToPath } from "url";
 
 const root = process.cwd();
-const label = process.argv[2] || "baseline";
+const label = process.argv[2] === "--" ? process.argv[3] || "baseline" : process.argv[2] || "baseline";
 const runs = Number(process.env.PERF_RUNS || 3);
 const port = Number(process.env.PERF_PORT || 4173);
 const skipBuild = process.env.PERF_SKIP_BUILD === "1";

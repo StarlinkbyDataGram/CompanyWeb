@@ -9,6 +9,7 @@ import Seo from "@/components/Seo";
 import { BRAND_NAME, SITE_URL } from "@/lib/site";
 import { cropFromSrc } from "@/lib/image-crop";
 import Picture from "@/components/site/Picture";
+import { COMMERCIAL_RULES } from "@/data/commercial";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -54,17 +55,19 @@ export default function ProductDetail() {
         "@type": "Brand",
         name: "Starlink",
       },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "NGN",
-        availability: "https://schema.org/InStock",
-        price: Number.isFinite(priceValue) ? priceValue.toString() : undefined,
-        url: `${SITE_URL}${canonicalPath}`,
-        seller: {
-          "@type": "Organization",
-          name: BRAND_NAME,
-        },
-      },
+      offers:
+        product.commercial.price.verificationStatus === "verified" && Number.isFinite(priceValue)
+          ? {
+              "@type": "Offer",
+              priceCurrency: product.commercial.price.currency,
+              price: priceValue.toString(),
+              url: `${SITE_URL}${canonicalPath}`,
+              seller: {
+                "@type": "Organization",
+                name: BRAND_NAME,
+              },
+            }
+          : undefined,
     };
   }, [canonicalPath, product]);
 
@@ -97,7 +100,8 @@ export default function ProductDetail() {
         <div className="container grid gap-8 md:grid-cols-3">
           <div className="md:col-span-2">
             <h1 className="mb-2 text-3xl font-extrabold">{product.name}</h1>
-            <div className="mb-4 text-lg font-bold text-primary">{product.price}</div>
+            <div className="mb-1 text-lg font-bold text-primary">{product.price}</div>
+            <p className="mb-4 text-sm text-foreground/65">{COMMERCIAL_RULES.equipmentPriceNote} {COMMERCIAL_RULES.vatDisplayNote}</p>
             <p className="mb-6 text-foreground/70">{product.description}</p>
 
             <h3 className="mb-2 text-xl font-semibold">Key Specifications</h3>
@@ -120,6 +124,9 @@ export default function ProductDetail() {
             <div className="rounded-md border bg-card p-4">
               <h4 className="mb-2 font-semibold">Installation & Support</h4>
               <p className="mb-4 text-foreground/70">{product.installationAvailable}</p>
+              <p className="mb-4 text-sm text-foreground/70">
+                {COMMERCIAL_RULES.installationNote} {COMMERCIAL_RULES.subscriptionNote}
+              </p>
               <div className="flex gap-3">
                 <Button asChild>
                   <Link to="/contact">Request Installation</Link>
@@ -164,7 +171,8 @@ export default function ProductDetail() {
               )}
             </div>
             <div className="mb-4 text-sm text-foreground/70">Representative image</div>
-            <div className="text-sm text-foreground/80">Price: <span className="font-semibold">{product.price}</span></div>
+            <div className="text-sm text-foreground/80">Equipment price: <span className="font-semibold">{product.price}</span></div>
+            <div className="mt-2 text-xs text-foreground/65">Availability: confirm before payment.</div>
           </aside>
         </div>
       </section>

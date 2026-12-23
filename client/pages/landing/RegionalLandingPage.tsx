@@ -154,7 +154,7 @@ export default function RegionalLandingPage({ config }: Props) {
               <Clock className="h-5 w-5 shrink-0 text-primary" /> Same-Day Survey
             </span>
             <span className="flex items-center gap-2">
-              <Headphones className="h-5 w-5 shrink-0 text-primary" /> 24/7 Support
+              <Headphones className="h-5 w-5 shrink-0 text-primary" /> Technical support
             </span>
           </div>
         </div>

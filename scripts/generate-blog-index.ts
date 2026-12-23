@@ -34,7 +34,7 @@ for (const [moduleId, articles] of modules) {
 
 function searchText(article: (typeof allSeoArticles2026)[number]): string {
   const first = article.blocks?.[0];
-  if (first && typeof first.text === "string" && first.text) return first.text;
+  if (first && "text" in first && typeof first.text === "string" && first.text) return first.text;
   return article.paragraphs?.[0] ?? "";
 }
 

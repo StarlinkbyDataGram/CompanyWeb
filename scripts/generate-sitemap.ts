@@ -56,7 +56,7 @@ function buildUrlEntries(): RouteEntry[] {
     "client/pages/Index.tsx",
     "client/pages/About.tsx",
     "client/pages/Contact.tsx",
-    "client/pages/Faq.tsx",
+    "client/pages/FaqPage.tsx",
     "client/pages/LocationsIndex.tsx",
     "client/pages/LocationsAll.tsx",
     "client/pages/OurWork.tsx",
@@ -64,7 +64,7 @@ function buildUrlEntries(): RouteEntry[] {
     "client/pages/Privacy.tsx",
     "client/pages/Terms.tsx",
     "client/data/faq.ts",
-    "client/data/guide.ts",
+    "client/pages/StarlinkGuideNigeria.tsx",
   );
 
   const servicesLastmod = contentLastmod(
@@ -102,14 +102,14 @@ function buildUrlEntries(): RouteEntry[] {
     { path: "/blog", priority: 0.7, changefreq: "weekly", lastmod: blogHubLastmod },
     { path: "/contact", priority: 0.7, changefreq: "monthly", lastmod: contentLastmod("client/pages/Contact.tsx") },
     { path: "/support", priority: 0.6, changefreq: "monthly", lastmod: contentLastmod("client/pages/Support.tsx") },
-    { path: "/faq", priority: 0.85, changefreq: "monthly", lastmod: contentLastmod("client/data/faq.ts", "client/pages/Faq.tsx") },
+    { path: "/faq", priority: 0.85, changefreq: "monthly", lastmod: contentLastmod("client/data/faq.ts", "client/pages/FaqPage.tsx") },
     { path: "/locations", priority: 0.85, changefreq: "monthly", lastmod: locationsLastmod },
     { path: "/locations/all", priority: 0.7, changefreq: "monthly", lastmod: locationsLastmod },
     {
       path: "/guide/starlink-nigeria",
       priority: 0.9,
       changefreq: "monthly",
-      lastmod: contentLastmod("client/data/guide.ts", "client/pages/Guide.tsx"),
+      lastmod: contentLastmod("client/pages/StarlinkGuideNigeria.tsx"),
     },
     { path: "/our-work", priority: 0.8, changefreq: "monthly", lastmod: ourWorkLastmod },
     { path: "/gallery", priority: 0.65, changefreq: "monthly", lastmod: galleryLastmod },

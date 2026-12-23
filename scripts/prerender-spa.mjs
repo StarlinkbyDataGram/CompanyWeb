@@ -183,7 +183,13 @@ async function prerender() {
     process.exit(1);
   }
 
-  await fs.copyFile(path.join(SPA_ROOT, "index.html"), path.join(SPA_ROOT, "spa.html"));
+  const spaShell = path.join(SPA_ROOT, "spa.html");
+  const isFocusedRun = Boolean((process.env.PRERENDER_ONLY || "").trim());
+  // A focused retry normally runs after a full prerender, when index.html is
+  // already the rendered homepage. Preserve the original Vite fallback shell.
+  if (!isFocusedRun || !existsSync(spaShell)) {
+    await fs.copyFile(path.join(SPA_ROOT, "index.html"), spaShell);
+  }
 
   const { default: puppeteer } = await import("puppeteer");
   await ensureChrome(puppeteer);
@@ -234,7 +240,19 @@ async function prerender() {
       if (!saved) failed.push(`${route}: ${lastError?.message || "unknown"}`);
     }
   } finally {
-    await browser.close();
+    // Chrome can occasionally keep a background target alive after every page
+    // has been saved. Bound shutdown so a successful prerender cannot hang CI.
+    try {
+      await Promise.race([
+        browser.close(),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("browser close timed out")), 10_000)
+        ),
+      ]);
+    } catch (error) {
+      console.warn(`Puppeteer shutdown fallback: ${error.message || error}`);
+      browser.process()?.kill("SIGKILL");
+    }
     server.close();
   }
 

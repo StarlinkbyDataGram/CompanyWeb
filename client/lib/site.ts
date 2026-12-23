@@ -3,10 +3,11 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "https://www.datagram.
 
 export const BRAND_NAME = "DataGram";
 export const LEGAL_BUSINESS_NAME = "Starlink Sales & Installation Activation by DataGram";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero-enterprise-marine-hub.w1920.avif`;
+// JPEG is the safest common denominator for Facebook, LinkedIn, X and WhatsApp preview fetchers.
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero-enterprise-marine-hub.jpg`;
 
 export const DEFAULT_DESCRIPTION =
-  "DataGram is a professional Starlink installer in Nigeria. Starlink installation Nigeria-wide, hardware sales, enterprise WiFi, and 24/7 support. Get a free site survey today.";
+  "DataGram is a professional Starlink installer in Nigeria providing hardware sales, enterprise WiFi, field installation, and technical support. Request a site survey.";
 
 export const BUSINESS_PHONE_E164 = "+2349060976424";
 export const BUSINESS_PHONE_DISPLAY = "+234 906 097 6424";

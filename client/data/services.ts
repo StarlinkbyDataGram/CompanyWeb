@@ -81,32 +81,32 @@ export const services: Service[] = [
   {
     id: "global-roaming",
     slug: "global-roaming",
-    title: "Starlink Global Roaming Subscriptions",
+    title: "Starlink Roaming & Maritime Plan Assistance",
     short:
-      "Roaming subscriptions to stay connected across land, sea, and air during travel or field operations.",
+      "Account and plan assistance for available roaming and maritime options, subject to current Starlink terms.",
     description:
-      "Our Starlink roaming subscriptions enable you to stay connected while traveling or working in different locations, including sea, deep sea, air flight and land.",
-    highlights: ["Global coverage options", "Flexible plans", "Use in marine & aviation scenarios"],
+      "DataGram can assist customers in reviewing available Starlink roaming and maritime plan options, including applicable Ocean Mode and Global Priority arrangements. Availability, eligibility, coverage and billing remain subject to Starlink's current terms. DataGram does not sell the subscription; customers pay Starlink directly. Installation and account or plan assistance are charged separately.",
+    highlights: ["Plan-option guidance", "Ocean Mode and Global Priority assistance", "Separate installation scope"],
     image: "/images/StarlinkGloba.jpeg",
   },
   {
     id: "enterprise-plans",
     slug: "enterprise-plans",
-    title: "High-Speed Enterprise Plans (up to 1000Mbps)",
-    short: "Business and organisation plan selection with install, networking, and failover scoped after survey.",
+    title: "Enterprise Connectivity Planning",
+    short: "Business plan assistance with installation, networking and failover scoped after survey; performance varies by site and service class.",
     description:
-      "Offices and organisations need the right Starlink plan class, clean mounting, and often dual-WAN or VLAN handoff — not only a residential kit on the roof. We help select high-throughput business plans (field performance varies by plan and site; up to the order of 1000 Mbps where the service class allows) and pair them with professional installation and networking design.",
-    highlights: ["SLA & monitoring", "High throughput", "Failover options"],
+      "Offices and organisations need the right Starlink plan class, clean mounting, and often dual-WAN or VLAN handoff — not only a residential kit on the roof. We assist with plan selection and pair the chosen service with professional installation and network design. Advertised or potential speeds are not guaranteed; observed performance varies by plan, congestion, obstruction, weather and site design.",
+    highlights: ["Plan-class assistance", "Performance-aware design", "Failover options"],
     image: "/images/High-Speed.jpeg",
   },
   {
     id: "subscription-services",
     slug: "subscription-services",
-    title: "Starlink Subscription Services",
-    short: "Managed subscription services for Home, Business, and Organizations.",
+    title: "Starlink Account & Plan Assistance",
+    short: "Separate paid assistance with available Home, Business and organisation plan workflows.",
     description:
-      "We handle Starlink subscription services for Home (fast and reliable internet for families), Business (high-speed solutions), and Organization (customized internet solutions for institutions).",
-    highlights: ["Home plans", "Business plans", "Organization & campus plans"],
+      "We assist customers with available Starlink account and plan workflows for homes, businesses and organisations. DataGram does not sell Starlink subscriptions: customers pay recurring subscription charges directly to Starlink. Assistance and installation are separate DataGram services and are quoted independently.",
+    highlights: ["Home plan assistance", "Business plan assistance", "Separate installation quotations"],
     image: "/images/StarlinkSubscription.jpeg",
   },
 ];

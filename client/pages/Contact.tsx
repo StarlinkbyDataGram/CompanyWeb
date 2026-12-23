@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Mail, Phone, MapPin, Clock, MessageCircle, Send, CheckCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Seo from "@/components/Seo";
+import { trackEvent } from "@/lib/analytics";
 
 // Stepper components (in-file implementation)
 function StepContentWrapper({ isCompleted, currentStep, direction, children, className }: any) {
@@ -279,10 +280,19 @@ export default function Contact() {
       `Hello Starlink, I'd like a quote.\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nLocation: ${formData.location}\nService: ${formData.service}\nMessage: ${formData.message}`,
     );
 
-    window.open(`https://wa.me/2349060976424?text=${text}`, "_blank");
+    trackEvent("quote_request", {
+      service: formData.service || "not_selected",
+      destination: "whatsapp",
+    });
+    trackEvent("contact_click", { channel: "whatsapp", placement: "quote_form" });
+    const whatsappWindow = window.open(`https://wa.me/2349060976424?text=${text}`, "_blank");
     setTimeout(() => {
       setLoading(false);
-      toast.success("Thanks! We will reach out shortly via WhatsApp/email.");
+      if (whatsappWindow) {
+        toast.success("WhatsApp opened. Send the prepared message there to complete your enquiry.");
+      } else {
+        toast.error("WhatsApp could not open. Please use the WhatsApp or call button instead.");
+      }
       setFormData({
         name: "",
         email: "",
@@ -398,7 +408,7 @@ export default function Contact() {
                           id="phone"
                           value={formData.phone}
                           onChange={(e) => handleInputChange("phone", e.target.value)}
-                          placeholder="+1 (555) 123-4567"
+                          placeholder="+234 906 097 6424"
                           className="transition-all focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
@@ -446,7 +456,7 @@ export default function Contact() {
 
                     <div className="flex items-center justify-between pt-4">
                       <div className="text-sm text-foreground/60">
-                        We'll respond within 24 hours
+                        This opens a prepared WhatsApp message
                       </div>
                       <Button
                         type="submit"
@@ -456,12 +466,12 @@ export default function Contact() {
                         {loading ? (
                           <>
                             <div className="mr-2 h-3.5 w-3.5 md:h-4 md:w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                            Sending...
+                            Opening...
                           </>
                         ) : (
                           <>
                             <Send className="mr-2 h-3.5 w-3.5 md:h-4 md:w-4" />
-                            Send Request
+                            Continue to WhatsApp
                           </>
                         )}
                       </Button>
