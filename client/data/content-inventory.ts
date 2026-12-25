@@ -22,6 +22,7 @@ export function classifyArticle(article: Pick<BlogIndexEntry, "slug" | "title" |
   if (includesAny(text, ["troubleshoot", "offline", "red-light", "reboot", "reset", "slow", "latency", "rain", "obstruction", "cable-disconnected", "suspended"])) primaryTopic = "troubleshooting";
   else if (includesAny(text, ["price", "cost", "vat", "pay ", "worth", "subscription", "plan"])) primaryTopic = "pricing";
   else if (includesAny(text, ["power", "solar", "ups", "battery", "inverter", "generator"])) primaryTopic = "power";
+  else if (includesAny(text, ["point-to-point", "long-range", "wireless-bridge", "connect-buildings"])) primaryTopic = "long-range";
   else if (includesAny(text, ["wifi", "wi-fi", "mesh", "router", "vlan", "cctv"])) primaryTopic = "wifi";
   else if (includesAny(text, ["maritime", "ship", "boat", "offshore", "vessel", "ocean", "marine"])) primaryTopic = "maritime";
   else if (includesAny(text, ["enterprise", "business", "branch", "multi-site", "office", "wisp", "ngo", "hotel", "bank"])) primaryTopic = "enterprise";
