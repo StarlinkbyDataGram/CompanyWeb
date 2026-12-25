@@ -1,4 +1,4 @@
-import type { RequestHandler } from "express";
+import type { Request, RequestHandler } from "express";
 import { createHash } from "node:crypto";
 import { buildEnquiryReference, enquirySchema } from "../../shared/enquiry";
 
@@ -17,7 +17,7 @@ function safeText(value: string) {
   return value.replace(/[<>]/g, "");
 }
 
-function clientKey(req: Parameters<RequestHandler>[0]) {
+function clientKey(req: Request) {
   return req.ip || req.socket.remoteAddress || "unknown";
 }
 
@@ -97,4 +97,3 @@ export const submitEmailEnquiry: RequestHandler = async (req, res) => {
     return res.status(502).json({ error: "Email submission is currently unavailable. Your details are still in the form; please retry or use WhatsApp." });
   }
 };
-
