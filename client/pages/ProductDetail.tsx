@@ -12,6 +12,7 @@ import { getProductDiscovery } from "@/data/product-discovery";
 import ProductComparisonTable from "@/components/products/ProductComparisonTable";
 import ProductRecommendations from "@/components/products/ProductRecommendations";
 import EnquiryPanel from "@/components/enquiry/EnquiryPanel";
+import AddToQuoteButton from "@/components/tools/AddToQuoteButton";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -141,8 +142,9 @@ export default function ProductDetail() {
                   <Link to="/contact">Request Installation</Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/contact">Order & Quote</Link>
+                  <Link to="/tools/quote-builder">Review Quote</Link>
                 </Button>
+                <AddToQuoteButton item={{ kind: "product", referenceId: product.id, source: canonicalPath! }} label="Add equipment to quote" />
               </div>
             </div>
             {discovery && discovery.relatedServiceSlugs.length > 0 && <section className="mt-6 rounded-md border bg-muted/30 p-4"><h2 className="font-semibold">Related professional services</h2><div className="mt-3 flex flex-wrap gap-3">{discovery.relatedServiceSlugs.map((serviceSlug) => <Link key={serviceSlug} className="capitalize text-sm text-primary underline" to={`/services/${serviceSlug}`}>{serviceSlug.replace(/-/g, " ")}</Link>)}</div></section>}

@@ -21,6 +21,7 @@ const groups = [
     ["/starlink-home-installation", "Home installation"], ["/starlink-boat-installation", "Boat installation"], ["/our-work", "Project evidence"],
   ]},
   { label: "Resources", links: [
+    ["/tools", "Connectivity tools"], ["/tools/solution-finder", "Solution Finder"], ["/tools/quote-builder", "Quote Builder"],
     ["/guide/starlink-nigeria", "Nigeria guide"], ["/blog", "Knowledge centre"], ["/faq", "Frequently asked questions"], ["/support", "Support"],
   ]},
   { label: "About", links: [["/about", "About DataGram"], ["/our-work", "Our work"], ["/gallery", "Gallery"], ["/contact", "Contact information"]]},
@@ -46,13 +47,13 @@ export default function Header() {
               {group.links.map(([to, label]) => <Link key={`${to}-${label}`} to={to} className="block rounded-lg px-3 py-2 text-sm hover:bg-muted focus:bg-muted">{label}</Link>)}
             </div>
           </div>)}
-          <Button asChild className="ml-2"><Link to="/contact">Get a Quote</Link></Button>
+          <Button asChild className="ml-2"><Link to="/tools/quote-builder">Get a Quote</Link></Button>
         </nav>
         <Button className="ml-auto lg:hidden" variant="ghost" size="icon" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation" : "Open navigation"}>{open ? <X /> : <Menu />}</Button>
       </div>
       {open && <nav id="mobile-navigation" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t bg-background p-4 lg:hidden" aria-label="Mobile navigation">
         <div className="container space-y-2">{groups.map((group) => <details key={group.label} className="rounded-lg border"><summary className="cursor-pointer list-none px-4 py-3 font-semibold">{group.label}</summary><div className="border-t p-2">{group.links.map(([to, label]) => <NavLink key={`${to}-${label}`} to={to} className={({ isActive }) => cn("block rounded-md px-3 py-2 text-sm", isActive ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>{label}</NavLink>)}</div></details>)}
-          <Button asChild className="w-full"><Link to="/contact">Get a Quote</Link></Button>
+          <Button asChild className="w-full"><Link to="/tools/quote-builder">Get a Quote</Link></Button>
           <Button asChild variant="outline" className="w-full border-green-700 text-green-700"><a href={whatsappUrl("Hello DataGram, I would like to make an enquiry.")} target="_blank" rel="noreferrer">WhatsApp DataGram</a></Button>
         </div>
       </nav>}

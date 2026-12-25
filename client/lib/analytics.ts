@@ -11,7 +11,11 @@ export type AnalyticsEventName =
   | "site_survey_request"
   | "tool_start"
   | "tool_complete"
-  | "product_comparison";
+  | "product_comparison"
+  | "tool_landing_visit"
+  | "recommendation_engagement"
+  | "quote_builder_addition"
+  | "quote_builder_completion";
 
 export type AnalyticsParameters = Record<string, string | number | boolean | undefined>;
 

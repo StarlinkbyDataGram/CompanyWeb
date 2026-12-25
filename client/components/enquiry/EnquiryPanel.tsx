@@ -10,8 +10,8 @@ import { trackEvent } from "@/lib/analytics";
 
 const EMPTY: CustomerEnquiry = { name: "", email: "", phone: "", location: "", message: "" };
 
-export default function EnquiryPanel({ context, compact = false }: { context: EnquiryContext; compact?: boolean }) {
-  const [form, setForm] = useState(EMPTY);
+export default function EnquiryPanel({ context, compact = false, initialMessage = "", onSuccess }: { context: EnquiryContext; compact?: boolean; initialMessage?: string; onSuccess?: () => void }) {
+  const [form, setForm] = useState<CustomerEnquiry>(() => ({ ...EMPTY, message: initialMessage.slice(0, 4000) }));
   const [startedAt] = useState(() => Date.now());
   const [emailAvailable, setEmailAvailable] = useState(false);
   const [checkingEmail, setCheckingEmail] = useState(true);
@@ -52,6 +52,7 @@ export default function EnquiryPanel({ context, compact = false }: { context: En
       setFeedback(`${result.message} Reference: ${result.reference}.`);
       trackEvent("email_enquiry_provider_accepted", { enquiry_type: context.type, context_id: context.contextId || "none", source_path: context.sourcePath });
       trackEvent("enquiry_submission_success", { channel: "email", enquiry_type: context.type });
+      onSuccess?.();
     } catch (error) {
       setState("error");
       setFeedback(error instanceof Error ? error.message : "Email submission failed. Please retry.");

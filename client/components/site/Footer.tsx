@@ -86,6 +86,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link className="hover:text-foreground transition-colors" to="/tools">
+                  Connectivity tools
+                </Link>
+              </li>
+              <li>
                 <Link className="hover:text-foreground transition-colors" to="/guide/starlink-nigeria">
                   Starlink Nigeria guide
                 </Link>

@@ -38,6 +38,14 @@ const LocationDetail = lazyRoute(() => import("./pages/LocationDetail"));
 const StarlinkGuideNigeria = lazyRoute(() => import("./pages/StarlinkGuideNigeria"));
 const Gallery = lazyRoute(() => import("./pages/Gallery"));
 const OurWork = lazyRoute(() => import("./pages/OurWork"));
+const ToolsCentre = lazyRoute(() => import("./pages/ToolsCentre"));
+const SolutionFinder = lazyNamed(() => import("./pages/tools/ToolPages"), "SolutionFinder");
+const KitSelector = lazyNamed(() => import("./pages/tools/ToolPages"), "KitSelector");
+const WifiPlanner = lazyNamed(() => import("./pages/tools/ToolPages"), "WifiPlanner");
+const PointToPointPlanner = lazyNamed(() => import("./pages/tools/ToolPages"), "PointToPointPlanner");
+const CostPlanner = lazyNamed(() => import("./pages/tools/ToolPages"), "CostPlanner");
+const PowerCalculator = lazyNamed(() => import("./pages/tools/ToolPages"), "PowerCalculator");
+const QuoteBuilder = lazyNamed(() => import("./pages/tools/ToolPages"), "QuoteBuilder");
 const BlogPost = lazyRoute(() => import("./pages/BlogPost"));
 const AdminLogin = lazyRoute(() => import("./pages/admin/AdminLogin"));
 const AdminDashboard = lazyRoute(() => import("./pages/admin/AdminDashboard"));
@@ -167,6 +175,14 @@ const AppContent = () => {
                 <Route path="/guide/starlink-nigeria" element={<StarlinkGuideNigeria />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/our-work" element={<OurWork />} />
+                <Route path="/tools" element={<ToolsCentre />} />
+                <Route path="/tools/solution-finder" element={<SolutionFinder />} />
+                <Route path="/tools/starlink-kit-selector" element={<KitSelector />} />
+                <Route path="/tools/wifi-coverage-planner" element={<WifiPlanner />} />
+                <Route path="/tools/point-to-point-planner" element={<PointToPointPlanner />} />
+                <Route path="/tools/internet-cost-planner" element={<CostPlanner />} />
+                <Route path="/tools/power-runtime-calculator" element={<PowerCalculator />} />
+                <Route path="/tools/quote-builder" element={<QuoteBuilder />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route
                   path="/admin/dashboard"

@@ -8,6 +8,7 @@ import { regionalLandingPages } from "../client/data/landing/regional-pages";
 import { products } from "../client/data/products";
 import { services } from "../client/data/services";
 import { serviceLocations } from "../client/data/locations";
+import { TOOL_ROUTE_PATHS } from "../client/data/tools";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -93,6 +94,7 @@ function buildUrlEntries(): RouteEntry[] {
   const blogHubLastmod = contentLastmod("client/pages/Blog.tsx", "client/data/blog/blog-index.json");
   const ourWorkLastmod = contentLastmod("client/data/our-work-projects.ts", "client/pages/OurWork.tsx");
   const galleryLastmod = contentLastmod("client/pages/Gallery.tsx");
+  const toolsLastmod = contentLastmod("client/pages/ToolsCentre.tsx", "client/pages/tools/ToolPages.tsx", "client/lib/tool-logic.ts");
 
   const staticRoutes: RouteEntry[] = [
     { path: "/", priority: 1, changefreq: "weekly", lastmod: contentLastmod("client/pages/Index.tsx") },
@@ -115,6 +117,8 @@ function buildUrlEntries(): RouteEntry[] {
     { path: "/gallery", priority: 0.65, changefreq: "monthly", lastmod: galleryLastmod },
     { path: "/privacy", priority: 0.5, changefreq: "yearly", lastmod: contentLastmod("client/pages/Privacy.tsx") },
     { path: "/terms", priority: 0.5, changefreq: "yearly", lastmod: contentLastmod("client/pages/Terms.tsx") },
+    { path: "/tools", priority: 0.9, changefreq: "monthly", lastmod: toolsLastmod },
+    ...TOOL_ROUTE_PATHS.map((path) => ({ path, priority: 0.85, changefreq: "monthly", lastmod: toolsLastmod })),
   ];
 
   // Avoid unused-variable noise if a page file is renamed; still prefer specific lastmods above.
