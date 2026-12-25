@@ -19,6 +19,14 @@ export type SeoArticle = {
   date: string;
   /** Set only when the article was materially updated after publication. */
   updated?: string;
+  /** Publishing governance for claims that require periodic technical or commercial review. */
+  governance?: {
+    timeSensitive?: boolean;
+    technicalSources?: { label: string; url?: string; checkedOn?: string }[];
+    pricingVerifiedOn?: string;
+    reviewBy?: string;
+    verificationRequirements?: string[];
+  };
   /** When true, the post stays out of the blog index, the public route, and the sitemap. */
   draft?: boolean;
   readTime: string;

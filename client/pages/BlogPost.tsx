@@ -22,6 +22,8 @@ import {
 import { Calendar, Clock, User } from "lucide-react";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 import { landingContainer, landingPageRoot } from "@/pages/landing/landing-classes";
+import ContextualResources from "@/components/content/ContextualResources";
+import { trackEvent } from "@/lib/analytics";
 
 function renderParagraphWithLinks(text: string) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
@@ -270,11 +272,14 @@ export default function BlogPost() {
                 }}
               />
             </div>
+            {view.governance?.timeSensitive ? <div className="mt-6 rounded-xl border border-amber-500/40 bg-amber-50/60 p-4 text-sm text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><strong>Time-sensitive information:</strong> confirm current prices, plan terms, availability and supplier-controlled policies at the linked authoritative source before making a purchase or operational decision.{view.governance.reviewBy ? ` Editorial review due by ${formatArticleDate(view.governance.reviewBy)}.` : ""}</div> : null}
             {article ? (
               <>
                 <div className="prose prose-lg mt-10 max-w-none text-foreground/85">
                   {bodyBlocks.map((block, i) => renderBlock(block, i))}
                 </div>
+
+                <ContextualResources article={entry} />
 
                 {article.cta ? (
                   <div className="mt-10 rounded-2xl border bg-card p-6 text-foreground/85">
@@ -324,7 +329,7 @@ export default function BlogPost() {
 
             <div className="mt-10">
               <Button asChild variant="outline">
-                <Link to="/blog">← All articles</Link>
+                <Link to="/knowledge-centre">← Knowledge Centre</Link>
               </Button>
             </div>
           </article>
@@ -334,7 +339,7 @@ export default function BlogPost() {
             <aside className="min-h-[260px]">
               <Card className="lg:sticky lg:top-24">
                 <CardHeader>
-                  <CardTitle className="text-lg">Need an installer?</CardTitle>
+                  <CardTitle className="text-lg">Relevant professional next step</CardTitle>
                   <CardDescription>{view.serviceCta.blurb}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
@@ -342,10 +347,10 @@ export default function BlogPost() {
                     asChild
                     className="h-auto min-h-10 w-full whitespace-normal px-3 py-2.5 text-center text-sm leading-snug"
                   >
-                    <Link to={view.serviceCta.href}>{view.serviceCta.label}</Link>
+                    <Link to={view.serviceCta.href} onClick={() => trackEvent("article_to_service", { article_slug: view.slug, destination: view.serviceCta.href })}>{view.serviceCta.label}</Link>
                   </Button>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/contact">Contact DataGram</Link>
+                    <Link to="/tools/quote-builder" onClick={() => trackEvent("article_to_tool", { article_slug: view.slug, destination: "/tools/quote-builder" })}>Prepare a quote brief</Link>
                   </Button>
                 </CardContent>
               </Card>

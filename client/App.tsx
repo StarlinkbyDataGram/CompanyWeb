@@ -25,6 +25,7 @@ const Services = lazyRoute(() => import("./pages/Services"));
 const Blog = lazyRoute(() => import("./pages/Blog"));
 const Contact = lazyRoute(() => import("./pages/Contact"));
 const Support = lazyRoute(() => import("./pages/Support"));
+const KnowledgeCentre = lazyRoute(() => import("./pages/KnowledgeCentre"));
 const Products = lazyRoute(() => import("./pages/Products"));
 const ProductDetail = lazyRoute(() => import("./pages/ProductDetail"));
 const ServiceDetail = lazyRoute(() => import("./pages/ServiceDetail"));
@@ -167,6 +168,7 @@ const AppContent = () => {
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/support" element={<Support />} />
+                <Route path="/knowledge-centre" element={<KnowledgeCentre />} />
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/locations" element={<LocationsIndex />} />
                 <Route path="/locations/all" element={<LocationsAll />} />

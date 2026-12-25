@@ -10,6 +10,7 @@ export type BlogIndexEntry = {
   author: string;
   date: string;
   updated?: string;
+  governance?: SeoArticle["governance"];
   readTime: string;
   category: string;
   image: string;
@@ -40,6 +41,7 @@ export function asSearchableArticle(entry: BlogIndexEntry): SeoArticle {
     author: entry.author,
     date: entry.date,
     updated: entry.updated,
+    governance: entry.governance,
     readTime: entry.readTime,
     category: entry.category,
     image: entry.image,

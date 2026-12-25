@@ -52,6 +52,7 @@ const index = allSeoArticles2026
       author: article.author,
       date: article.date,
       updated: article.updated,
+      governance: article.governance,
       readTime: article.readTime,
       category: article.category,
       image: article.image,

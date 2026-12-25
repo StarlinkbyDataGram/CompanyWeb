@@ -21,8 +21,8 @@ const groups = [
     ["/starlink-home-installation", "Home installation"], ["/starlink-boat-installation", "Boat installation"], ["/our-work", "Project evidence"],
   ]},
   { label: "Resources", links: [
-    ["/tools", "Connectivity tools"], ["/tools/solution-finder", "Solution Finder"], ["/tools/quote-builder", "Quote Builder"],
-    ["/guide/starlink-nigeria", "Nigeria guide"], ["/blog", "Knowledge centre"], ["/faq", "Frequently asked questions"], ["/support", "Support"],
+    ["/knowledge-centre", "Knowledge Centre"], ["/support", "Support Centre"], ["/tools", "Connectivity tools"],
+    ["/guide/starlink-nigeria", "Nigeria guide"], ["/blog", "All articles"], ["/faq", "Frequently asked questions"],
   ]},
   { label: "About", links: [["/about", "About DataGram"], ["/our-work", "Our work"], ["/gallery", "Gallery"], ["/contact", "Contact information"]]},
 ] as const;

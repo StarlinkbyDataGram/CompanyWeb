@@ -15,7 +15,10 @@ export type AnalyticsEventName =
   | "tool_landing_visit"
   | "recommendation_engagement"
   | "quote_builder_addition"
-  | "quote_builder_completion";
+  | "quote_builder_completion"
+  | "article_to_tool"
+  | "article_to_product"
+  | "article_to_service";
 
 export type AnalyticsParameters = Record<string, string | number | boolean | undefined>;
 
