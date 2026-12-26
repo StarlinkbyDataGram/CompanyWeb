@@ -31,6 +31,14 @@
       "dest": "/api/google-reviews.ts"
     },
     {
+      "src": "/api/enquiries/config",
+      "dest": "/api/enquiries-config.ts"
+    },
+    {
+      "src": "/api/enquiries/email",
+      "dest": "/api/enquiries-email.ts"
+    },
+    {
       "src": "/api/(.*)",
       "dest": "/api/serverless.ts"
     },
